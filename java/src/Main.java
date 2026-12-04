@@ -81,7 +81,7 @@ public class Main
         );
 
 
-        
+
         System.out.println("\n=== Сборщик мусора ===");
 
         Gene temporaryGene = new Gene(
