@@ -1,13 +1,15 @@
+
 #include "GeneticConstruction.hpp"
 
 #include "Gene.hpp"
 
 #include <iostream>
+#include <memory>
 
 
 GeneticConstruction::GeneticConstruction(
     const std::string& name,
-    Gene* gene)
+    const std::shared_ptr<Gene>& gene)
     : name_{ name },
       gene_{ gene }
 {
@@ -17,7 +19,7 @@ GeneticConstruction::GeneticConstruction(
                   << std::endl;
     }
 
-    if (gene_ == nullptr)
+    if (gene_.expired())
     {
         std::cout << "Ошибка: конструкция не содержит ген"
                   << std::endl;
@@ -46,14 +48,16 @@ bool GeneticConstruction::CheckConstruction() const
         return false;
     }
 
-    if (gene_ == nullptr)
+    const std::shared_ptr<Gene> gene = gene_.lock();
+
+    if (!gene)
     {
-        std::cout << "Ошибка: конструкция не содержит ген"
+        std::cout << "Ошибка: конструкция не содержит доступный ген"
                   << std::endl;
         return false;
     }
 
-    if (!gene_->Validate())
+    if (!gene->Validate())
     {
         std::cout << "Ошибка: ген не прошёл проверку"
                   << std::endl;
@@ -89,8 +93,15 @@ void GeneticConstruction::PrintInfo() const
               << name_
               << std::endl;
 
-    if (gene_ != nullptr)
+    const std::shared_ptr<Gene> gene = gene_.lock();
+
+    if (gene)
     {
-        gene_->PrintInfo();
+        gene->PrintInfo();
+    }
+    else
+    {
+        std::cout << "Связанный ген больше не существует"
+                  << std::endl;
     }
 }
