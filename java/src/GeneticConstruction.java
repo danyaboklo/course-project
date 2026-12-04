@@ -1,0 +1,100 @@
+
+public class GeneticConstruction
+{
+    private final String name;
+    private final Gene gene;
+
+    public GeneticConstruction(String name, Gene gene)
+    {
+        this.name = name;
+        this.gene = gene;
+
+        if (name == null || name.isEmpty())
+        {
+            System.out.println(
+                "Ошибка: имя конструкции не может быть пустым"
+            );
+        }
+
+        if (gene == null)
+        {
+            System.out.println(
+                "Ошибка: конструкция не содержит ген"
+            );
+        }
+
+        System.out.println(
+            "Создана генетическая конструкция: " + name
+        );
+    }
+
+    public boolean checkConstruction()
+    {
+        if (name == null || name.isEmpty())
+        {
+            System.out.println(
+                "Ошибка: имя конструкции не задано"
+            );
+            return false;
+        }
+
+        if (gene == null)
+        {
+            System.out.println(
+                "Ошибка: конструкция не содержит ген"
+            );
+            return false;
+        }
+
+        if (!gene.validate())
+        {
+            System.out.println(
+                "Ошибка: ген не прошёл проверку"
+            );
+            return false;
+        }
+
+        System.out.println(
+            "Проверка конструкции пройдена"
+        );
+
+        return true;
+    }
+
+    public void simulate()
+    {
+        if (!checkConstruction())
+        {
+            System.out.println(
+                "Моделирование конструкции не выполнено"
+            );
+            return;
+        }
+
+        System.out.println(
+            "Моделирование конструкции " + name + " выполнено"
+        );
+    }
+
+    public void printInfo()
+    {
+        System.out.println(toString());
+
+        if (gene != null)
+        {
+            gene.printInfo();
+        }
+        else
+        {
+            System.out.println(
+                "Связанный ген не существует"
+            );
+        }
+    }
+
+    @Override
+    public String toString()
+    {
+        return "Конструкция: " + name;
+    }
+}
