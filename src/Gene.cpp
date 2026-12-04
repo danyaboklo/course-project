@@ -28,6 +28,11 @@ Gene::~Gene()
               << std::endl;
 }
 
+Gene::Gene()
+    : Gene("ArrayGene", "ATGC")
+{
+}
+
 
 bool Gene::Validate() const
 {
