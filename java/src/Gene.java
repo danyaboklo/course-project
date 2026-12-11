@@ -1,8 +1,8 @@
 
-public class Gene
+import java.util.Objects;
+
+public class Gene extends BaseDnaComponent
 {
-    private final String name;
-    private final DnaSequence dnaSequence;
     private boolean expressionActive;
 
     public Gene()
@@ -12,8 +12,7 @@ public class Gene
 
     public Gene(String name, String sequence)
     {
-        this.name = name;
-        this.dnaSequence = new DnaSequence(sequence);
+        super(name, sequence);
         this.expressionActive = false;
 
         if (!validate())
@@ -26,11 +25,28 @@ public class Gene
         }
     }
 
-    public boolean validate()
+    // Глубокое копирование по умолчанию
+    public Gene(Gene source)
     {
-        return name != null &&
-               !name.isEmpty() &&
-               dnaSequence.validate();
+        this(source, true);
+    }
+
+    // Копирование с выбором типа
+    public Gene(Gene source, boolean deepCopy)
+    {
+        super(source, deepCopy);
+
+        this.expressionActive = source.expressionActive;
+
+        System.out.println(
+            "Создана копия гена: " + name
+        );
+    }
+
+    @Override
+    public String getComponentType()
+    {
+        return "Ген";
     }
 
     public void activateExpression()
@@ -59,18 +75,59 @@ public class Gene
         );
     }
 
-    public void printInfo()
+    // Демонстрация this и возврата текущего объекта
+    public Gene setExpressionActive(boolean active)
     {
-        System.out.println(toString());
+        if (active && !validate())
+        {
+            throw new IllegalStateException(
+                "Нельзя активировать некорректный ген"
+            );
+        }
+
+        this.expressionActive = active;
+
+        return this;
     }
 
     @Override
-    public String toString()
+    public String describe()
     {
-        return "Ген: " + name + "\n" +
-               "Экспрессия: " +
-               (expressionActive ? "активна" : "неактивна") +
-               "\n" +
-               dnaSequence.toString();
+        return super.describe() + "\n" +
+            "Экспрессия: " +
+            (expressionActive ? "активна" : "неактивна");
+    }
+
+    // Структурное сравнение генов по имени и последовательности ДНК.
+    @Override
+    public boolean equals(Object object)
+    {
+        if (this == object)
+        {
+            return true;
+        }
+
+        if (object == null || getClass() != object.getClass())
+        {
+            return false;
+        }
+
+        Gene other = (Gene) object;
+
+        return Objects.equals(name, other.name) &&
+            Objects.equals(
+                dnaSequence.getSequence(),
+                other.dnaSequence.getSequence()
+            );
+    }
+
+    @Override
+    public int hashCode()
+    {
+        return Objects.hash(
+        getClass(),
+        name,
+        dnaSequence.getSequence()
+        );
     }
 }

@@ -1,7 +1,7 @@
 
 public class DnaSequence
 {
-    private final String sequence;
+    private String sequence;
 
     public DnaSequence(String sequence)
     {
@@ -28,9 +28,50 @@ public class DnaSequence
         }
     }
 
+    // Конструктор копирования
+    public DnaSequence(DnaSequence source)
+    {
+        this(requireSequence(source));
+    }
+
+    private static String requireSequence(DnaSequence source)
+    {
+        if (source == null)
+        {
+            throw new IllegalArgumentException(
+                "Источник копирования не может быть null"
+            );
+        }
+
+        return source.sequence;
+    }
+
+    public String getSequence()
+    {
+        return sequence;
+    }
+
+    // Контролируемое изменение последовательности
+    public void setSequence(String sequence)
+    {
+        if (!isValidSequence(sequence))
+        {
+            throw new IllegalArgumentException(
+                "Некорректная последовательность ДНК"
+            );
+        }
+
+        this.sequence = sequence;
+    }
+
     public boolean validate()
     {
-        if (sequence.isEmpty())
+        return isValidSequence(sequence);
+    }
+
+    private static boolean isValidSequence(String sequence)
+    {
+        if (sequence == null || sequence.isEmpty())
         {
             return false;
         }
