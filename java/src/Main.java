@@ -1,10 +1,17 @@
-
-import java.lang.ref.WeakReference;
-
 public class Main
 {
+    private static Gene staticGene;
     public static void main(String[] args)
     {
+        System.out.println("=== Статический объект ===");
+
+        staticGene = new Gene(
+            "StaticGene",
+            "ATGC"
+        );
+
+        staticGene.printInfo();
+
         System.out.println("=== Композиция ===");
 
         Gene gene = new Gene(
@@ -58,6 +65,24 @@ public class Main
 
         firstGene.printInfo();
 
+        System.out.println("\n=== Передача ссылки ===");
+
+        Gene dynamicGene = new Gene(
+            "DynamicGene",
+            "ATGC"
+        );
+
+        Gene transferredGene = dynamicGene;
+
+        // Обнуляем исходную ссылку.
+        dynamicGene = null;
+
+        System.out.println(
+            "Исходная ссылка после передачи: "
+            + (dynamicGene == null)
+        );
+
+        transferredGene.printInfo();
 
         System.out.println("\n=== Освобождение ресурса ===");
 
@@ -89,29 +114,52 @@ public class Main
             "ATGC"
         );
 
-        WeakReference<Gene> watcher =
-            new WeakReference<>(temporaryGene);
+        GeneticConstruction temporaryConstruction =
+            new GeneticConstruction(
+                "Temporary construction",
+                temporaryGene
+            );
 
-        System.out.println(
-            "Пока существует обычная ссылка: "
-            + (watcher.get() != null)
-        );
-
-        // Удаляем последнюю сильную ссылку.
+        // Удаляем последнюю сильную ссылку на Gene.
         temporaryGene = null;
-
-        System.out.println(
-            "После удаления обычной ссылки: "
-            + (watcher.get() != null)
-        );
 
         // Запрашиваем запуск сборщика мусора.
         System.gc();
 
-        System.out.println(
-            "После запроса System.gc(): "
-            + (watcher.get() != null)
-        );
+        // Проверяем состояние слабой ссылки внутри конструкции.
+        temporaryConstruction.checkConstruction();
+        temporaryConstruction.printInfo();
+
+        System.out.println("\n=== Массив объектов ===");
+
+        Gene[] genes =
+        {
+            new Gene("Gene1", "ATGC"),
+            new Gene("Gene2", "ATGC")
+        };
+
+        genes[0].printInfo();
+        genes[1].printInfo();
+
+        System.out.println("\n=== Динамический массив объектов ===");
+
+        Gene[] dynamicArray = new Gene[2];
+
+        dynamicArray[0] = new Gene();
+        dynamicArray[1] = new Gene();
+
+        dynamicArray[0].printInfo();
+        dynamicArray[1].printInfo();
+
+        System.out.println("\n=== Массив динамических объектов ===");
+
+        Gene[] dynamicGenes = new Gene[2];
+
+        dynamicGenes[0] = new Gene("GeneA", "ATGC");
+        dynamicGenes[1] = new Gene("GeneB", "ATGC");
+
+        dynamicGenes[0].printInfo();
+        dynamicGenes[1].printInfo();
 
         System.out.println(
             "Демонстрация управляемой памяти завершена"

@@ -1,13 +1,15 @@
 
+import java.lang.ref.WeakReference;
+
 public class GeneticConstruction
 {
     private final String name;
-    private final Gene gene;
+    private final WeakReference<Gene> gene;
 
     public GeneticConstruction(String name, Gene gene)
     {
         this.name = name;
-        this.gene = gene;
+        this.gene = new WeakReference<>(gene);
 
         if (name == null || name.isEmpty())
         {
@@ -38,15 +40,17 @@ public class GeneticConstruction
             return false;
         }
 
-        if (gene == null)
+        Gene availableGene = gene.get();
+
+        if (availableGene == null)
         {
             System.out.println(
-                "Ошибка: конструкция не содержит ген"
+                "Ошибка: конструкция не содержит доступный ген"
             );
             return false;
         }
 
-        if (!gene.validate())
+        if (!availableGene.validate())
         {
             System.out.println(
                 "Ошибка: ген не прошёл проверку"
@@ -80,14 +84,16 @@ public class GeneticConstruction
     {
         System.out.println(toString());
 
-        if (gene != null)
+        Gene availableGene = gene.get();
+
+        if (availableGene != null)
         {
-            gene.printInfo();
+            availableGene.printInfo();
         }
         else
         {
             System.out.println(
-                "Связанный ген не существует"
+                "Связанный ген больше не существует"
             );
         }
     }

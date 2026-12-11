@@ -5,6 +5,11 @@ public class Gene
     private final DnaSequence dnaSequence;
     private boolean expressionActive;
 
+    public Gene()
+    {
+        this("ArrayGene", "ATGC");
+    }
+
     public Gene(String name, String sequence)
     {
         this.name = name;
