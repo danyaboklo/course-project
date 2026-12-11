@@ -1,15 +1,20 @@
 cmake_minimum_required(VERSION 3.15)
 
-project(lab2)
+project(course_project)
 
 set(CMAKE_CXX_STANDARD 17)
-
-include_directories(include)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS OFF)
 
 add_executable(
-    lab2
+    lab4
     main.cpp
     src/DnaSequence.cpp
+    src/BaseDnaComponent.cpp
     src/Gene.cpp
+    src/Promoter.cpp
+    src/Terminator.cpp
     src/GeneticConstruction.cpp
 )
+
+target_include_directories(lab4 PRIVATE include)

@@ -1,7 +1,7 @@
 #include "DnaSequence.hpp"
 
 #include <iostream>
-
+#include <stdexcept>
 
 DnaSequence::DnaSequence(const std::string& sequence)
     : sequence_{ sequence }
@@ -16,12 +16,10 @@ DnaSequence::DnaSequence(const std::string& sequence)
     }
 }
 
-
 DnaSequence::~DnaSequence()
 {
     std::cout << "Уничтожена последовательность ДНК\n";
 }
-
 
 bool DnaSequence::Validate() const
 {
@@ -44,7 +42,6 @@ bool DnaSequence::Validate() const
     return true;
 }
 
-
 bool DnaSequence::ContainsMotif(const std::string& motif) const
 {
     if (motif.empty())
@@ -55,6 +52,22 @@ bool DnaSequence::ContainsMotif(const std::string& motif) const
     return sequence_.find(motif) != std::string::npos;
 }
 
+const std::string& DnaSequence::GetSequence() const
+{
+    return sequence_;
+}
+
+void DnaSequence::SetSequence(const std::string& sequence)
+{
+    const std::string previousSequence = sequence_;
+    sequence_ = sequence;
+
+    if (!Validate())
+    {
+        sequence_ = previousSequence;
+        throw std::invalid_argument("Некорректная последовательность ДНК");
+    }
+}
 
 void DnaSequence::PrintSequence() const
 {

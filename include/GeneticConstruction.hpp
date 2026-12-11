@@ -1,18 +1,15 @@
-
 #pragma once
 
 #include <memory>
 #include <string>
 
+class BaseDnaComponent;
 class Gene;
 
 /**
  * @brief Представляет генетическую конструкцию.
  *
- * Использует внешний объект Gene.
- * Связь между классами реализована через агрегацию.
- * Для хранения ссылки используется weak_ptr,
- * который не управляет временем жизни объекта Gene.
+ * Использует внешний объект Gene. Связь реализована через агрегацию.
  */
 class GeneticConstruction
 {
@@ -26,6 +23,14 @@ public:
         const std::shared_ptr<Gene>& gene
     );
 
+    GeneticConstruction(const GeneticConstruction& other) = default;
+
+    GeneticConstruction(GeneticConstruction&& other) noexcept = default;
+
+    GeneticConstruction& operator=(const GeneticConstruction& other) = default;
+
+    GeneticConstruction& operator=(GeneticConstruction&& other) noexcept = default;
+
     ~GeneticConstruction();
 
     bool CheckConstruction() const;
@@ -33,4 +38,6 @@ public:
     void Simulate() const;
 
     void PrintInfo() const;
+
+    void ReportComponent(const BaseDnaComponent& component) const;
 };

@@ -1,11 +1,10 @@
-
 #include "GeneticConstruction.hpp"
 
+#include "BaseDnaComponent.hpp"
 #include "Gene.hpp"
 
 #include <iostream>
 #include <memory>
-
 
 GeneticConstruction::GeneticConstruction(
     const std::string& name,
@@ -15,93 +14,75 @@ GeneticConstruction::GeneticConstruction(
 {
     if (name_.empty())
     {
-        std::cout << "Ошибка: имя конструкции не может быть пустым"
-                  << std::endl;
+        std::cout << "Ошибка: имя конструкции не может быть пустым\n";
     }
 
     if (gene_.expired())
     {
-        std::cout << "Ошибка: конструкция не содержит ген"
-                  << std::endl;
+        std::cout << "Ошибка: конструкция не содержит ген\n";
     }
 
-    std::cout << "Создана генетическая конструкция: "
-              << name_
-              << std::endl;
+    std::cout << "Создана генетическая конструкция: " << name_ << '\n';
 }
-
 
 GeneticConstruction::~GeneticConstruction()
 {
-    std::cout << "Удалена генетическая конструкция: "
-              << name_
-              << std::endl;
+    std::cout << "Удалена генетическая конструкция: " << name_ << '\n';
 }
-
 
 bool GeneticConstruction::CheckConstruction() const
 {
     if (name_.empty())
     {
-        std::cout << "Ошибка: имя конструкции не задано"
-                  << std::endl;
+        std::cout << "Ошибка: имя конструкции не задано\n";
         return false;
     }
 
     const std::shared_ptr<Gene> gene = gene_.lock();
-
     if (!gene)
     {
-        std::cout << "Ошибка: конструкция не содержит доступный ген"
-                  << std::endl;
+        std::cout << "Ошибка: конструкция не содержит доступный ген\n";
         return false;
     }
 
     if (!gene->Validate())
     {
-        std::cout << "Ошибка: ген не прошёл проверку"
-                  << std::endl;
+        std::cout << "Ошибка: ген не прошёл проверку\n";
         return false;
     }
 
-    std::cout << "Проверка конструкции пройдена"
-              << std::endl;
-
+    std::cout << "Проверка конструкции пройдена\n";
     return true;
 }
-
 
 void GeneticConstruction::Simulate() const
 {
     if (!CheckConstruction())
     {
-        std::cout << "Моделирование конструкции не выполнено"
-                  << std::endl;
+        std::cout << "Моделирование конструкции не выполнено\n";
         return;
     }
 
-    std::cout << "Моделирование конструкции "
-              << name_
-              << " выполнено"
-              << std::endl;
+    std::cout << "Моделирование конструкции " << name_ << " выполнено\n";
 }
-
 
 void GeneticConstruction::PrintInfo() const
 {
-    std::cout << "Конструкция: "
-              << name_
-              << std::endl;
+    std::cout << "Конструкция: " << name_ << '\n';
 
     const std::shared_ptr<Gene> gene = gene_.lock();
-
     if (gene)
     {
         gene->PrintInfo();
     }
     else
     {
-        std::cout << "Связанный ген больше не существует"
-                  << std::endl;
+        std::cout << "Связанный ген больше не существует\n";
     }
+}
+
+void GeneticConstruction::ReportComponent(const BaseDnaComponent& component) const
+{
+    std::cout << "Конструкция " << name_ << " получила компонент:\n"
+              << component.Describe() << '\n';
 }
