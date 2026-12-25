@@ -1,5 +1,7 @@
 #include "BaseDnaComponent.hpp"
 
+#include "GeneticConstruction.hpp"
+
 #include <iostream>
 #include <stdexcept>
 #include <utility>
@@ -136,6 +138,11 @@ void BaseDnaComponent::UpdateDnaSequence(const std::string& sequence)
 void BaseDnaComponent::PrintInfo() const
 {
     std::cout << Describe() << '\n';
+}
+
+void BaseDnaComponent::SendTo(const GeneticConstruction& construction) const
+{
+    construction.ReportComponent(*this);
 }
 
 std::size_t BaseDnaComponent::GetCreatedCount()

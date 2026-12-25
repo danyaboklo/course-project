@@ -1,5 +1,6 @@
 #include "GeneticConstruction.hpp"
 
+#include "BaseDnaComponent.hpp"
 #include "Gene.hpp"
 
 #include <iostream>
@@ -98,4 +99,10 @@ void GeneticConstruction::PrintInfo() const
         std::cout << "Связанный ген больше не существует"
                   << std::endl;
     }
+}
+
+void GeneticConstruction::ReportComponent(const BaseDnaComponent& component) const
+{
+    std::cout << "Конструкция " << m_name << " получила компонент:\n"
+              << component.Describe() << '\n';
 }

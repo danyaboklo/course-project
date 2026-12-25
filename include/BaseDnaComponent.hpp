@@ -6,6 +6,8 @@
 
 #include "DnaSequence.hpp"
 
+class GeneticConstruction;
+
 enum class CopyMode
 {
     eShallow,
@@ -65,6 +67,8 @@ public:
     void UpdateDnaSequence(const std::string& sequence);
 
     void PrintInfo() const;
+
+    void SendTo(const GeneticConstruction& construction) const;
 
     [[nodiscard]] static std::size_t GetCreatedCount();
 };

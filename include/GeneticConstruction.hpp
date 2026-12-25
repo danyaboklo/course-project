@@ -3,6 +3,7 @@
 #include <memory>
 #include <string>
 
+class BaseDnaComponent;
 class Gene;
 
 /**
@@ -32,4 +33,6 @@ public:
     void Simulate() const;
 
     void PrintInfo() const;
+
+    void ReportComponent(const BaseDnaComponent& component) const;
 };
