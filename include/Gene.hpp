@@ -1,34 +1,44 @@
 #pragma once
 
-#include <string>
-
-#include "DnaSequence.hpp"
+#include "BaseDnaComponent.hpp"
+#include <memory>
 
 /**
  * @brief Представляет генетический элемент.
- *
- * Содержит название гена и последовательность ДНК.
- * Использует композицию с классом DnaSequence.
  */
-class Gene
+class Gene : public BaseDnaComponent
 {
 private:
-    std::string m_name{};
-    DnaSequence m_dnaSequence;
     bool m_expressionActive{ false };
 
 public:
     Gene();
 
-    Gene(const std::string& name, const std::string& sequence);
+    Gene(std::string name, std::string sequence);
 
-    ~Gene();
+    // Стандартный конструктор копирования выполняет глубокое копирование.
+    Gene(const Gene& other);
 
-    [[nodiscard]] bool Validate() const;
+    // Явный режим позволяет отдельно продемонстрировать поверхностную копию.
+    Gene(const Gene& other, CopyMode copyMode);
+
+    Gene(Gene&& other) noexcept;
+
+    Gene& operator=(const Gene& other);
+
+    Gene& operator=(Gene&& other) noexcept;
+
+    ~Gene() override;
+
+    [[nodiscard]] std::string GetComponentType() const override;
+
+    [[nodiscard]] std::string Describe() const override;
+
+    [[nodiscard]] std::unique_ptr<BaseDnaComponent> Clone() const override;
 
     void ActivateExpression();
 
     void DeactivateExpression();
 
-    void PrintInfo() const;
+    [[nodiscard]] bool IsExpressionActive() const;
 };
