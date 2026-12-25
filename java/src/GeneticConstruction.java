@@ -1,10 +1,16 @@
 public class GeneticConstruction {
     private final String name;
     private final Gene gene;
+    private SimulationMode mode;
 
     public GeneticConstruction(String name, Gene gene) {
+        this(name, gene, new SummarySimulation());
+    }
+
+    public GeneticConstruction(String name, Gene gene, SimulationMode mode) {
         this.name = name;
         this.gene = gene;
+        setSimulationMode(mode);
 
         if (name == null || name.isEmpty()) {
             System.out.println(
@@ -21,6 +27,13 @@ public class GeneticConstruction {
         System.out.println(
             "Создана генетическая конструкция: " + name
         );
+    }
+
+    public final void setSimulationMode(SimulationMode mode) {
+        if (mode == null) {
+            throw new IllegalArgumentException("Режим симуляции не задан");
+        }
+        this.mode = mode;
     }
 
     public boolean checkConstruction() {
@@ -60,6 +73,7 @@ public class GeneticConstruction {
             return;
         }
 
+        System.out.println(mode.render(gene));
         System.out.println(
             "Моделирование конструкции " + name + " выполнено"
         );

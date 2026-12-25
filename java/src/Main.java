@@ -132,6 +132,13 @@ public class Main {
             System.out.println(item.getName());
         }
 
+        System.out.println("\n=== Динамическое конфигурирование ===");
+        Gene modelGene = new Gene("ModelGene", "ATGC");
+        GeneticConstruction model = new GeneticConstruction("Model", modelGene, new SummarySimulation());
+        model.simulate();
+        model.setSimulationMode(new DetailedSimulation());
+        model.simulate();
+
         System.out.println("Демонстрация лабораторной работы № 5 завершена");
     }
 
