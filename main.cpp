@@ -143,5 +143,45 @@ int main()
     promoter.PrintInfo();
     terminator.PrintInfo();
 
+    std::cout << "\n=== Конструкторы: по умолчанию, копирования и перемещения ===\n";
+    Gene defaultGene;
+    Gene parameterizedGene("ParameterizedGene", "ATGC");
+    Gene copiedGene(parameterizedGene);
+    Gene movedGene(std::move(copiedGene));
+    movedGene.PrintInfo();
+
+    std::cout << "\n=== Поверхностное и глубокое копирование ===\n";
+    Gene originalGene("CopyGene", "ATGC");
+    Gene shallowCopy(originalGene, CopyMode::eShallow);
+    Gene deepCopy(originalGene);
+
+    shallowCopy.UpdateDnaSequence("GGGG");
+    std::cout << "После изменения поверхностной копии:\n";
+    std::cout << "Оригинал: " << originalGene.GetDnaSequenceText() << '\n';
+    std::cout << "Поверхностная копия: " << shallowCopy.GetDnaSequenceText() << '\n';
+    std::cout << "Глубокая копия: " << deepCopy.GetDnaSequenceText() << '\n';
+
+    deepCopy.UpdateDnaSequence("CCCC");
+    std::cout << "После изменения глубокой копии:\n";
+    std::cout << "Оригинал: " << originalGene.GetDnaSequenceText() << '\n';
+    std::cout << "Глубокая копия: " << deepCopy.GetDnaSequenceText() << '\n';
+
+    std::cout << "\n=== Клонирование через указатель на базовый класс ===\n";
+    std::unique_ptr<BaseDnaComponent> originalComponent =
+        std::make_unique<Promoter>("ClonePromoter", "TATA");
+    std::unique_ptr<BaseDnaComponent> clonedComponent = originalComponent->Clone();
+    clonedComponent->UpdateDnaSequence("GGGG");
+    std::cout << "Исходный объект:\n";
+    originalComponent->PrintInfo();
+    std::cout << "Клон:\n";
+    clonedComponent->PrintInfo();
+
+    std::cout << "\n=== Виртуальный деструктор ===\n";
+    {
+        std::unique_ptr<BaseDnaComponent> polymorphicObject =
+            std::make_unique<Terminator>("TemporaryTerminator", "TAG");
+        polymorphicObject.reset();
+    }
+
     return 0;
 }
