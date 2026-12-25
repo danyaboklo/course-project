@@ -143,7 +143,59 @@ public class Main {
         model.setSimulationMode(new DetailedSimulation());
         model.simulate();
 
-        System.out.println("Демонстрация лабораторной работы № 5 завершена");
+        demonstrateStaticPolymorphism();
+        System.out.println("Демонстрация лабораторной работы № 6 завершена");
+    }
+
+    private static void demonstrateStaticPolymorphism() {
+        System.out.println("\n=== Перегрузка поиска ===");
+        DnaSequence sample = new DnaSequence("ATGC");
+        System.out.println("Символ A: " + sample.containsMotif('A'));
+        System.out.println("Фрагмент TG: " + sample.containsMotif("TG"));
+
+        System.out.println("\n=== Операции с длиной ===");
+        Gene gene = new Gene("CatalogGene", "ATGC");
+        Promoter promoter = new Promoter("CatalogPromoter", "TAT");
+        Terminator terminator = new Terminator("CatalogTerminator", "TAG");
+        SequenceLength first = new SequenceLength(gene.getDnaSequenceText().length());
+        SequenceLength second = new SequenceLength(promoter.getDnaSequenceText().length());
+
+        SequenceLength total = first.plus(second);
+        System.out.println(first + " + " + second + " = " + total);
+        total = total.plus(new SequenceLength(2));
+        System.out.println("После plus(2): " + total);
+        System.out.println("Длины равны: " + first.equals(new SequenceLength(4)));
+        System.out.println("Первая больше второй: " + (first.compareTo(second) > 0));
+        System.out.println("Форматирование в пакете: " + SequenceLengthFormatter.format(total));
+
+        System.out.println("\n=== Вывод через базовую ссылку ===");
+        BaseDnaComponent[] components = { gene, promoter, terminator };
+        for (BaseDnaComponent component : components) {
+            System.out.println(component);
+        }
+
+        System.out.println("\n=== Обобщённый расчёт ===");
+        System.out.println("Доля компонентов: " + ModelStatistics.percentage(2, 4) + "%");
+        System.out.println("Доля условного показателя: " + ModelStatistics.percentage(1.5, 6.0) + "%");
+        // ModelStatistics.percentage("1", "2");
+
+        System.out.println("\n=== Обобщённый каталог ===");
+        ComponentCatalog<Gene> genes = new ComponentCatalog<>();
+        genes.add(gene);
+        genes.get(0).activateExpression();
+
+        ComponentCatalog<Promoter> promoters = new ComponentCatalog<>();
+        promoters.add(promoter);
+        System.out.println("Гены: " + genes.countActive() + " из " + genes.size());
+        System.out.println("Промоторы: " + promoters.countActive() + " из " + promoters.size());
+
+        ComponentCatalog<Activatable> activeComponents = new ComponentCatalog<>();
+        activeComponents.takeAll(genes);
+        activeComponents.takeAll(promoters);
+        System.out.println("Общий каталог: " + activeComponents.size());
+        System.out.println("Активные: " + activeComponents.countActive());
+        System.out.println("Исходные каталоги: " + genes.size() + ", " + promoters.size());
+        // ComponentCatalog<Terminator> invalid;
     }
 
     private static void runRuleAction(String title, Runnable action) {
