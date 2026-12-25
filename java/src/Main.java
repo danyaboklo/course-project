@@ -1,7 +1,9 @@
 import java.io.IOException;
 import java.lang.ref.Reference;
 import java.lang.ref.WeakReference;
+import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.List;
 
 public class Main {
     private static final Gene staticGene = new Gene("StaticGene", "ATGC");
@@ -66,28 +68,24 @@ public class Main {
 
         System.out.println("\n=== Массив объектов ===");
         Gene[] genes = { new Gene("Gene1", "ATGC"), new Gene("Gene2", "ATGC") };
-        for (Gene item : genes) {
-            item.printInfo();
-        }
+        Arrays.stream(genes).forEach(Gene::printInfo);
 
         System.out.println("\n=== Полиморфизм ===");
         Gene insulinGene = new Gene("InsulinGene", "ATGC");
         Promoter promoter = new Promoter("MainPromoter", "TATA");
         Terminator terminator = new Terminator("MainTerminator", "TAG");
-        BaseDnaComponent[] components = { insulinGene, promoter, terminator };
+        List<BaseDnaComponent> components = new ArrayList<>(List.of(insulinGene, promoter, terminator));
 
-        for (BaseDnaComponent component : components) {
+        components.forEach(component -> {
             System.out.println("Тип компонента: " + component.getComponentType());
             component.printInfo();
-        }
+        });
 
         System.out.println("\n=== Специфические методы компонентов ===");
         insulinGene.activateExpression();
         promoter.enableTranscription();
         terminator.terminateTranscription();
-        for (BaseDnaComponent component : components) {
-            component.printInfo();
-        }
+        components.forEach(BaseDnaComponent::printInfo);
 
         System.out.println("\n=== Поверхностное и глубокое копирование ===");
         Gene originalGene = new Gene("CopyGene", "ATGC");
@@ -124,17 +122,13 @@ public class Main {
         System.out.println("Раннее связывание (наследник): " + Gene.getKind());
         System.out.println("Позднее связывание: " + base.getComponentType());
 
-        BaseDnaComponent[] items = { interfaceGene, interfacePromoter, interfaceTerminator };
-        for (BaseDnaComponent item : items) {
-            tryActivate(item);
-        }
+        List<BaseDnaComponent> items = List.of(interfaceGene, interfacePromoter, interfaceTerminator);
+        items.forEach(Main::tryActivate);
 
         System.out.println("\n=== Сортировка Comparable ===");
-        Gene[] orderedGenes = { new Gene("Zeta", "ATGC"), new Gene("Alpha", "ATGC") };
-        Arrays.sort(orderedGenes);
-        for (Gene item : orderedGenes) {
-            System.out.println(item.getName());
-        }
+        List<Gene> orderedGenes = new ArrayList<>(List.of(new Gene("Zeta", "ATGC"), new Gene("Alpha", "ATGC")));
+        orderedGenes.sort(Gene::compareTo);
+        orderedGenes.forEach(item -> System.out.println(item.getName()));
 
         System.out.println("\n=== Динамическое конфигурирование ===");
         Gene modelGene = new Gene("ModelGene", "ATGC");
@@ -169,10 +163,8 @@ public class Main {
         System.out.println("Форматирование в пакете: " + SequenceLengthFormatter.format(total));
 
         System.out.println("\n=== Вывод через базовую ссылку ===");
-        BaseDnaComponent[] components = { gene, promoter, terminator };
-        for (BaseDnaComponent component : components) {
-            System.out.println(component);
-        }
+        List<BaseDnaComponent> components = List.of(gene, promoter, terminator);
+        components.forEach(System.out::println);
 
         System.out.println("\n=== Обобщённый расчёт ===");
         System.out.println("Доля компонентов: " + ModelStatistics.percentage(2, 4) + "%");
