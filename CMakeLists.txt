@@ -5,7 +5,7 @@ set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
-add_executable(lab6
+add_executable(lab7
     main.cpp
     src/DnaSequence.cpp
     src/BaseDnaComponent.cpp
@@ -15,6 +15,10 @@ add_executable(lab6
     src/GeneticConstruction.cpp
     src/SimulationModes.cpp
     src/SequenceLength.cpp
+    src/ComponentRegistry.cpp
+    src/AnalysisResult.cpp
+    src/SummaryFormatter.cpp
+    src/CollectionsDemo.cpp
 )
 
-target_include_directories(lab6 PRIVATE include)
+target_include_directories(lab7 PRIVATE include)

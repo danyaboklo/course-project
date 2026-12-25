@@ -1,6 +1,7 @@
 #include "BaseDnaComponent.hpp"
 #include "DnaSequence.hpp"
 #include "ComponentCatalog.hpp"
+#include "CollectionsDemo.hpp"
 #include "Percentage.hpp"
 #include "SequenceLength.hpp"
 #include "Gene.hpp"
@@ -423,7 +424,8 @@ int main()
     model.Simulate();
 
     DemonstrateStaticPolymorphism();
-    std::cout << "Демонстрация лабораторной работы № 6 завершена\n";
+    DemonstrateCollections();
+    std::cout << "Демонстрация лабораторной работы № 7 завершена\n";
 
     return 0;
 }
