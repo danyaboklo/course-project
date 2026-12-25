@@ -13,6 +13,7 @@ add_executable(lab4
     src/Promoter.cpp
     src/Terminator.cpp
     src/GeneticConstruction.cpp
+    src/SimulationModes.cpp
 )
 
 target_include_directories(lab4 PRIVATE include)

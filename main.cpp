@@ -2,6 +2,7 @@
 #include "DnaSequence.hpp"
 #include "Gene.hpp"
 #include "IActivatable.hpp"
+#include "SimulationModes.hpp"
 #include "GeneticConstruction.hpp"
 #include "Promoter.hpp"
 #include "Terminator.hpp"
@@ -319,6 +320,13 @@ int main()
     {
         TryActivate(*item);
     }
+
+    std::cout << "\n=== Динамическое конфигурирование ===\n";
+    auto modelGene = std::make_shared<Gene>("ModelGene", "ATGC");
+    GeneticConstruction model("Model", modelGene, std::make_unique<SummarySimulation>());
+    model.Simulate();
+    model.SetSimulationMode(std::make_unique<DetailedSimulation>());
+    model.Simulate();
 
     std::cout << "Демонстрация лабораторной работы № 5 завершена\n";
 

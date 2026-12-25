@@ -2,16 +2,28 @@
 
 #include "BaseDnaComponent.hpp"
 #include "Gene.hpp"
+#include "SimulationModes.hpp"
 
 #include <iostream>
 #include <memory>
+#include <stdexcept>
+#include <utility>
 
 GeneticConstruction::GeneticConstruction(
     const std::string& name,
     const std::shared_ptr<Gene>& gene)
+    : GeneticConstruction(name, gene, std::make_unique<SummarySimulation>())
+{
+}
+
+GeneticConstruction::GeneticConstruction(
+    const std::string& name,
+    const std::shared_ptr<Gene>& gene,
+    std::unique_ptr<ISimulationMode> mode)
     : m_name{ name }
     , m_gene{ gene }
 {
+    SetSimulationMode(std::move(mode));
     if (m_name.empty())
     {
         std::cout << "Ошибка: имя конструкции не может быть пустым"
@@ -29,11 +41,21 @@ GeneticConstruction::GeneticConstruction(
               << std::endl;
 }
 
-GeneticConstruction::~GeneticConstruction()
+GeneticConstruction::~GeneticConstruction() noexcept
 {
     std::cout << "Удалена генетическая конструкция: "
               << m_name
               << std::endl;
+}
+
+void GeneticConstruction::SetSimulationMode(std::unique_ptr<ISimulationMode> mode)
+{
+    if (!mode)
+    {
+        throw std::invalid_argument("Режим симуляции не задан");
+    }
+
+    m_mode = std::move(mode);
 }
 
 bool GeneticConstruction::CheckConstruction() const
@@ -69,6 +91,7 @@ bool GeneticConstruction::CheckConstruction() const
 
 void GeneticConstruction::Simulate() const
 {
+    const auto gene = m_gene.lock();
     if (!CheckConstruction())
     {
         std::cout << "Моделирование конструкции не выполнено"
@@ -76,6 +99,12 @@ void GeneticConstruction::Simulate() const
         return;
     }
 
+    if (!m_mode)
+    {
+        throw std::logic_error("Режим симуляции недоступен");
+    }
+
+    std::cout << m_mode->Render(*gene) << '\n';
     std::cout << "Моделирование конструкции "
               << m_name
               << " выполнено"

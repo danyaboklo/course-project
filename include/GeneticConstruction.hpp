@@ -1,5 +1,7 @@
 #pragma once
 
+#include "ISimulationMode.hpp"
+
 #include <memory>
 #include <string>
 
@@ -20,13 +22,27 @@ private:
     std::string m_name{};
     // Наблюдатель: время жизни гена определяют внешние владельцы.
     std::weak_ptr<Gene> m_gene{};
+    std::unique_ptr<ISimulationMode> m_mode{};
 
 public:
     GeneticConstruction(
         const std::string& name,
         const std::shared_ptr<Gene>& gene);
 
-    ~GeneticConstruction();
+    GeneticConstruction(
+        const std::string& name,
+        const std::shared_ptr<Gene>& gene,
+        std::unique_ptr<ISimulationMode> mode);
+
+    GeneticConstruction(const GeneticConstruction&) = delete;
+    GeneticConstruction& operator=(const GeneticConstruction&) = delete;
+
+    GeneticConstruction(GeneticConstruction&&) noexcept = default;
+    GeneticConstruction& operator=(GeneticConstruction&&) noexcept = default;
+
+    ~GeneticConstruction() noexcept;
+
+    void SetSimulationMode(std::unique_ptr<ISimulationMode> mode);
 
     [[nodiscard]] bool CheckConstruction() const;
 
