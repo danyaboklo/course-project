@@ -1,9 +1,13 @@
+#include "BaseDnaComponent.hpp"
 #include "DnaSequence.hpp"
 #include "Gene.hpp"
 #include "GeneticConstruction.hpp"
+#include "Promoter.hpp"
+#include "Terminator.hpp"
 
 #include <iostream>
 #include <memory>
+#include <string>
 #include <utility>
 
 int main()
@@ -29,6 +33,7 @@ int main()
                   << externalGene.use_count() << '\n';
         construction.PrintInfo();
         construction.Simulate();
+        externalGene->SendTo(construction);
 
         {
             auto sharedGeneCopy = externalGene;
@@ -113,6 +118,30 @@ int main()
         dynamicGenes[0]->PrintInfo();
         dynamicGenes[1]->PrintInfo();
     }
+
+    std::cout << "\n=== Абстрактный базовый класс и полиморфизм ===\n";
+    std::unique_ptr<BaseDnaComponent> components[] = {
+        std::make_unique<Gene>("InsulinGene", "ATGC"),
+        std::make_unique<Promoter>("MainPromoter", "TATA"),
+        std::make_unique<Terminator>("MainTerminator", "TAG")
+    };
+
+    for (const std::unique_ptr<BaseDnaComponent>& component : components)
+    {
+        std::cout << "Тип компонента: " << component->GetComponentType() << '\n';
+        component->PrintInfo();
+    }
+
+    std::cout << "\n=== Специфические методы наследников ===\n";
+    Gene insulinGene("ExpressionGene", "ATGC");
+    Promoter promoter("ExpressionPromoter", "TATA");
+    Terminator terminator("ExpressionTerminator", "TAG");
+    insulinGene.ActivateExpression();
+    promoter.EnableTranscription();
+    terminator.TerminateTranscription();
+    insulinGene.PrintInfo();
+    promoter.PrintInfo();
+    terminator.PrintInfo();
 
     return 0;
 }
