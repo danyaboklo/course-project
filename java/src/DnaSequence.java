@@ -60,6 +60,10 @@ public class DnaSequence {
         return true;
     }
 
+    public boolean containsMotif(char nucleotide) {
+        return sequence.indexOf(nucleotide) >= 0;
+    }
+
     public boolean containsMotif(String motif) {
         if (motif == null || motif.isEmpty()) {
             return false;
