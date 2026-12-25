@@ -1,0 +1,37 @@
+#pragma once
+
+#include "BaseDnaComponent.hpp"
+#include <memory>
+
+/**
+ * @brief Представляет промотор генетической конструкции.
+ */
+class Promoter : public BaseDnaComponent
+{
+private:
+    bool m_transcriptionEnabled{ false };
+
+public:
+    Promoter(std::string name, std::string sequence);
+
+    Promoter(const Promoter& other) = default;
+
+    Promoter(Promoter&& other) noexcept;
+
+    Promoter& operator=(const Promoter& other) = default;
+
+    Promoter& operator=(Promoter&& other) noexcept;
+
+    ~Promoter() override;
+
+    [[nodiscard]] std::string GetComponentType() const override;
+
+    // Переопределение без вызова BaseDnaComponent::Describe().
+    [[nodiscard]] std::string Describe() const override;
+
+    [[nodiscard]] std::unique_ptr<BaseDnaComponent> Clone() const override;
+
+    void EnableTranscription();
+
+    void DisableTranscription();
+};

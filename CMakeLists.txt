@@ -10,6 +10,7 @@ add_executable(lab4
     src/DnaSequence.cpp
     src/BaseDnaComponent.cpp
     src/Gene.cpp
+    src/Promoter.cpp
     src/GeneticConstruction.cpp
 )
 
