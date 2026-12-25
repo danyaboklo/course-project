@@ -155,3 +155,8 @@ std::size_t BaseDnaComponent::GetCreatedCount()
 {
     return m_createdCount;
 }
+
+std::ostream& operator<<(std::ostream& out, const BaseDnaComponent& component)
+{
+    return out << component.Describe();
+}

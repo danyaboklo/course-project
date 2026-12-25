@@ -1,6 +1,7 @@
 #pragma once
 
 #include <cstddef>
+#include <iosfwd>
 #include <memory>
 #include <string>
 
@@ -77,3 +78,5 @@ public:
 
     [[nodiscard]] static std::size_t GetCreatedCount();
 };
+
+std::ostream& operator<<(std::ostream& out, const BaseDnaComponent& component);
