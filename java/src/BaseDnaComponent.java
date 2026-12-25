@@ -74,6 +74,10 @@ public abstract class BaseDnaComponent {
         System.out.println(describe());
     }
 
+    public void sendTo(GeneticConstruction construction) {
+        construction.reportComponent(this);
+    }
+
     public static int getCreatedCount() {
         return createdCount;
     }

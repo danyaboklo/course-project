@@ -77,6 +77,10 @@ public class GeneticConstruction {
         }
     }
 
+    public void reportComponent(BaseDnaComponent component) {
+        System.out.println("Конструкция " + name + " получила компонент:\n" + component.describe());
+    }
+
     @Override
     public String toString() {
         return "Конструкция: " + name;
