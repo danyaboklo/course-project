@@ -22,13 +22,7 @@ public final class ComponentCatalog<T extends Activatable> {
     }
 
     public int countActive() {
-        int count = 0;
-        for (T item : items) {
-            if (item.isActive()) {
-                count++;
-            }
-        }
-        return count;
+        return Math.toIntExact(items.stream().filter(Activatable::isActive).count());
     }
 
     // U — параметр метода, отличный от параметра класса T.

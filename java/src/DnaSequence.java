@@ -46,18 +46,9 @@ public class DnaSequence {
             return false;
         }
 
-        for (int i = 0; i < sequence.length(); i++) {
-            char nucleotide = sequence.charAt(i);
-
-            if (nucleotide != 'A' &&
-                nucleotide != 'T' &&
-                nucleotide != 'G' &&
-                nucleotide != 'C') {
-                return false;
-            }
-        }
-
-        return true;
+        return sequence.chars().allMatch(nucleotide ->
+            nucleotide == 'A' || nucleotide == 'T' ||
+            nucleotide == 'G' || nucleotide == 'C');
     }
 
     public boolean containsMotif(char nucleotide) {
