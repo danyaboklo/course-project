@@ -1,6 +1,7 @@
 #include "DnaSequence.hpp"
 #include "GeneticRuleError.hpp"
 
+#include <algorithm>
 #include <iostream>
 #include <stdexcept>
 
@@ -32,18 +33,11 @@ bool DnaSequence::IsValidSequence(const std::string& sequence)
         return false;
     }
 
-    for (const char nucleotide : sequence)
+    return std::ranges::all_of(sequence, [](char nucleotide)
     {
-        if (nucleotide != 'A' &&
-            nucleotide != 'T' &&
-            nucleotide != 'G' &&
-            nucleotide != 'C')
-        {
-            return false;
-        }
-    }
-
-    return true;
+        return nucleotide == 'A' || nucleotide == 'T' ||
+               nucleotide == 'G' || nucleotide == 'C';
+    });
 }
 
 bool DnaSequence::ContainsMotif(char nucleotide) const

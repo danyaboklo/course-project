@@ -3,7 +3,9 @@
 #include "GeneticRuleError.hpp"
 #include "IActivatable.hpp"
 
+#include <algorithm>
 #include <concepts>
+#include <iterator>
 #include <cstddef>
 #include <memory>
 #include <utility>
@@ -39,15 +41,10 @@ public:
 
     [[nodiscard]] std::size_t CountActive() const
     {
-        std::size_t count{ 0 };
-        for (const auto& item : m_items)
+        return static_cast<std::size_t>(std::ranges::count_if(m_items, [](const auto& item)
         {
-            if (item->IsActive())
-            {
-                ++count;
-            }
-        }
-        return count;
+            return item->IsActive();
+        }));
     }
 
     [[nodiscard]] std::vector<std::unique_ptr<T>> ReleaseAll()
@@ -75,9 +72,7 @@ public:
 
         // Резервируем память до передачи владения.
         m_items.reserve(m_items.size() + other.Size());
-        for (auto& item : other.ReleaseAll())
-        {
-            m_items.push_back(std::move(item));
-        }
+        auto released = other.ReleaseAll();
+        std::ranges::move(released, std::back_inserter(m_items));
     }
 };
