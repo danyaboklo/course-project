@@ -145,6 +145,7 @@ int main()
     dynamicArray[1].PrintInfo();
 
     delete[] dynamicArray;
+    dynamicArray = nullptr;
 
 
     std::cout << "\n=== Массив динамических объектов ===\n";
@@ -157,9 +158,13 @@ int main()
 
 
     delete dynamicGenes[0];
+    dynamicGenes[0] = nullptr;
+
     delete dynamicGenes[1];
+    dynamicGenes[1] = nullptr;
 
     delete[] dynamicGenes;
+    dynamicGenes = nullptr;
 
 
     return 0;
