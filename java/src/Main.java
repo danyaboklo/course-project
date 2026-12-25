@@ -3,8 +3,13 @@ import java.lang.ref.Reference;
 import java.lang.ref.WeakReference;
 
 public class Main {
+    private static final Gene staticGene = new Gene("StaticGene", "ATGC");
+
     public static void main(String[] args) throws IOException, InterruptedException {
-        System.out.println("=== Композиция ===");
+        System.out.println("=== Статический объект ===");
+        staticGene.printInfo();
+
+        System.out.println("\n=== Композиция ===");
         Gene gene = new Gene("FluorescentProtein", "ATGC");
         gene.printInfo();
         gene.activateExpression();
@@ -15,6 +20,7 @@ public class Main {
         GeneticConstruction construction = new GeneticConstruction("Medical construction", externalGene);
         construction.printInfo();
         construction.simulate();
+        externalGene.sendTo(construction);
 
         System.out.println("\n=== Проверка правила ===");
         DnaSequence correct = new DnaSequence("ATGC");
@@ -44,7 +50,39 @@ public class Main {
         System.out.println("Выход из блока try-with-resources");
 
         demonstrateGarbageCollection();
-        System.out.println("Демонстрация управляемой памяти завершена");
+
+        System.out.println("\n=== Агрегация и время жизни объекта ===");
+        Gene aggregatedGene = new Gene("AggregatedGene", "ATGC");
+        GeneticConstruction aggregatedConstruction = new GeneticConstruction("Aggregated construction", aggregatedGene);
+        aggregatedGene = null;
+        System.out.println("Исходная ссылка удалена: " + (aggregatedGene == null));
+        aggregatedConstruction.printInfo();
+        aggregatedConstruction.simulate();
+
+        System.out.println("\n=== Массив объектов ===");
+        Gene[] genes = { new Gene("Gene1", "ATGC"), new Gene("Gene2", "ATGC") };
+        for (Gene item : genes) {
+            item.printInfo();
+        }
+
+        System.out.println("\n=== Полиморфизм ===");
+        Gene insulinGene = new Gene("InsulinGene", "ATGC");
+        Promoter promoter = new Promoter("MainPromoter", "TATA");
+        Terminator terminator = new Terminator("MainTerminator", "TAG");
+        BaseDnaComponent[] components = { insulinGene, promoter, terminator };
+
+        for (BaseDnaComponent component : components) {
+            System.out.println("Тип компонента: " + component.getComponentType());
+            component.printInfo();
+        }
+
+        System.out.println("\n=== Специфические методы компонентов ===");
+        insulinGene.activateExpression();
+        promoter.enableTranscription();
+        terminator.terminateTranscription();
+        for (BaseDnaComponent component : components) {
+            component.printInfo();
+        }
     }
 
     private static void demonstrateGarbageCollection() throws InterruptedException {
