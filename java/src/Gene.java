@@ -1,6 +1,6 @@
 import java.util.Objects;
 
-public class Gene extends BaseDnaComponent {
+public class Gene extends BaseDnaComponent implements Activatable {
     private boolean expressionActive;
 
     public Gene() {
@@ -37,6 +37,21 @@ public class Gene extends BaseDnaComponent {
     @Override
     public String getComponentType() {
         return "Ген";
+    }
+
+    @Override
+    public void activate() {
+        activateExpression();
+    }
+
+    @Override
+    public void deactivate() {
+        deactivateExpression();
+    }
+
+    @Override
+    public boolean isActive() {
+        return isExpressionActive();
     }
 
     public void activateExpression() {

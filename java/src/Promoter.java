@@ -1,4 +1,4 @@
-public class Promoter extends BaseDnaComponent {
+public class Promoter extends BaseDnaComponent implements Activatable {
     private boolean transcriptionEnabled;
 
     public Promoter(String name, String sequence) {
@@ -14,6 +14,21 @@ public class Promoter extends BaseDnaComponent {
     @Override
     public String getComponentType() {
         return "Промотор";
+    }
+
+    @Override
+    public void activate() {
+        enableTranscription();
+    }
+
+    @Override
+    public void deactivate() {
+        disableTranscription();
+    }
+
+    @Override
+    public boolean isActive() {
+        return transcriptionEnabled;
     }
 
     public void enableTranscription() {
