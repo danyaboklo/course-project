@@ -119,3 +119,18 @@ bool Gene::IsExpressionActive() const
 {
     return m_expressionActive;
 }
+
+void Gene::Activate()
+{
+    ActivateExpression();
+}
+
+void Gene::Deactivate()
+{
+    DeactivateExpression();
+}
+
+bool Gene::IsActive() const
+{
+    return IsExpressionActive();
+}

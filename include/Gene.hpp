@@ -1,12 +1,13 @@
 #pragma once
 
 #include "BaseDnaComponent.hpp"
+#include "IActivatable.hpp"
 #include <memory>
 
 /**
  * @brief Представляет генетический элемент.
  */
-class Gene : public BaseDnaComponent
+class Gene : public BaseDnaComponent, public IActivatable
 {
 private:
     bool m_expressionActive{ false };
@@ -35,6 +36,10 @@ public:
     [[nodiscard]] std::string Describe() const override;
 
     [[nodiscard]] std::unique_ptr<BaseDnaComponent> Clone() const override;
+
+    void Activate() override;
+    void Deactivate() override;
+    [[nodiscard]] bool IsActive() const override;
 
     void ActivateExpression();
 

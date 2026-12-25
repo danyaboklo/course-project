@@ -80,3 +80,18 @@ Promoter::~Promoter()
         std::cout << "Удалён промотор: " << GetName() << '\n';
     }
 }
+
+void Promoter::Activate()
+{
+    EnableTranscription();
+}
+
+void Promoter::Deactivate()
+{
+    DisableTranscription();
+}
+
+bool Promoter::IsActive() const
+{
+    return m_transcriptionEnabled;
+}
