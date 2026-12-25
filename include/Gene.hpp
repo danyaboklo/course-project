@@ -22,6 +22,8 @@ public:
 
     ~Gene();
 
+    Gene();
+
     bool Validate() const;
 
     void ActivateExpression();
