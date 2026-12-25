@@ -1,4 +1,3 @@
-
 #pragma once
 
 #include <memory>
@@ -17,8 +16,8 @@ class Gene;
 class GeneticConstruction
 {
 private:
-    std::string name_;
-    std::weak_ptr<Gene> gene_;
+    std::string m_name{};
+    std::weak_ptr<Gene> m_gene{};
 
 public:
     GeneticConstruction(

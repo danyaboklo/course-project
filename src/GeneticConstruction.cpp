@@ -1,4 +1,3 @@
-
 #include "GeneticConstruction.hpp"
 
 #include "Gene.hpp"
@@ -10,23 +9,23 @@
 GeneticConstruction::GeneticConstruction(
     const std::string& name,
     const std::shared_ptr<Gene>& gene)
-    : name_{ name },
-      gene_{ gene }
+    : m_name{ name },
+      m_gene{ gene }
 {
-    if (name_.empty())
+    if (m_name.empty())
     {
         std::cout << "Ошибка: имя конструкции не может быть пустым"
                   << std::endl;
     }
 
-    if (gene_.expired())
+    if (m_gene.expired())
     {
         std::cout << "Ошибка: конструкция не содержит ген"
                   << std::endl;
     }
 
     std::cout << "Создана генетическая конструкция: "
-              << name_
+              << m_name
               << std::endl;
 }
 
@@ -34,21 +33,21 @@ GeneticConstruction::GeneticConstruction(
 GeneticConstruction::~GeneticConstruction()
 {
     std::cout << "Удалена генетическая конструкция: "
-              << name_
+              << m_name
               << std::endl;
 }
 
 
 bool GeneticConstruction::CheckConstruction() const
 {
-    if (name_.empty())
+    if (m_name.empty())
     {
         std::cout << "Ошибка: имя конструкции не задано"
                   << std::endl;
         return false;
     }
 
-    const std::shared_ptr<Gene> gene = gene_.lock();
+    const std::shared_ptr<Gene> gene = m_gene.lock();
 
     if (!gene)
     {
@@ -81,7 +80,7 @@ void GeneticConstruction::Simulate() const
     }
 
     std::cout << "Моделирование конструкции "
-              << name_
+              << m_name
               << " выполнено"
               << std::endl;
 }
@@ -90,10 +89,10 @@ void GeneticConstruction::Simulate() const
 void GeneticConstruction::PrintInfo() const
 {
     std::cout << "Конструкция: "
-              << name_
+              << m_name
               << std::endl;
 
-    const std::shared_ptr<Gene> gene = gene_.lock();
+    const std::shared_ptr<Gene> gene = m_gene.lock();
 
     if (gene)
     {

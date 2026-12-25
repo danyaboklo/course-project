@@ -13,9 +13,9 @@
 class Gene
 {
 private:
-    std::string name_;
-    DnaSequence dnaSequence_;
-    bool expressionActive_;
+    std::string m_name{};
+    DnaSequence m_dnaSequence;
+    bool m_expressionActive{ false };
 
 public:
     Gene(const std::string& name, const std::string& sequence);

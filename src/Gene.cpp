@@ -4,9 +4,9 @@
 
 
 Gene::Gene(const std::string& name, const std::string& sequence)
-    : name_{ name },
-      dnaSequence_{ sequence },
-      expressionActive_{ false }
+    : m_name{ name },
+      m_dnaSequence{ sequence },
+      m_expressionActive{ false }
 {
     if (!Validate())
     {
@@ -15,7 +15,7 @@ Gene::Gene(const std::string& name, const std::string& sequence)
     else
     {
         std::cout << "Создан ген: "
-                  << name_
+                  << m_name
                   << std::endl;
     }
 }
@@ -24,7 +24,7 @@ Gene::Gene(const std::string& name, const std::string& sequence)
 Gene::~Gene()
 {
     std::cout << "Удалён ген: "
-              << name_
+              << m_name
               << std::endl;
 }
 
@@ -36,7 +36,7 @@ Gene::Gene()
 
 bool Gene::Validate() const
 {
-    return !name_.empty() && dnaSequence_.Validate();
+    return !m_name.empty() && m_dnaSequence.Validate();
 }
 
 
@@ -49,10 +49,10 @@ void Gene::ActivateExpression()
         return;
     }
 
-    expressionActive_ = true;
+    m_expressionActive = true;
 
     std::cout << "Экспрессия гена "
-              << name_
+              << m_name
               << " активирована"
               << std::endl;
 }
@@ -60,10 +60,10 @@ void Gene::ActivateExpression()
 
 void Gene::DeactivateExpression()
 {
-    expressionActive_ = false;
+    m_expressionActive = false;
 
     std::cout << "Экспрессия гена "
-              << name_
+              << m_name
               << " деактивирована"
               << std::endl;
 }
@@ -72,12 +72,12 @@ void Gene::DeactivateExpression()
 void Gene::PrintInfo() const
 {
     std::cout << "Ген: "
-              << name_
+              << m_name
               << std::endl;
 
     std::cout << "Экспрессия: "
-              << (expressionActive_ ? "активна" : "неактивна")
+              << (m_expressionActive ? "активна" : "неактивна")
               << std::endl;
 
-    dnaSequence_.PrintSequence();
+    m_dnaSequence.PrintSequence();
 }
