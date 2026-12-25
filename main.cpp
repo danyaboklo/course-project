@@ -1,5 +1,8 @@
 #include "BaseDnaComponent.hpp"
 #include "DnaSequence.hpp"
+#include "ComponentCatalog.hpp"
+#include "Percentage.hpp"
+#include "SequenceLength.hpp"
 #include "Gene.hpp"
 #include "IActivatable.hpp"
 #include "SimulationModes.hpp"
@@ -56,6 +59,60 @@ void TryActivate(BaseDnaComponent& component)
     {
         std::cout << component.GetName() << ": активация не предусмотрена\n";
     }
+}
+void DemonstrateStaticPolymorphism()
+{
+    std::cout << "\n=== Перегрузка поиска ===\n";
+    DnaSequence sample("ATGC");
+
+    std::cout << std::boolalpha;
+    std::cout << "Символ A: " << sample.ContainsMotif('A') << '\n';
+    std::cout << "Фрагмент TG: " << sample.ContainsMotif("TG") << '\n';
+
+    std::cout << "\n=== Операции с длиной ===\n";
+    Gene gene("CatalogGene", "ATGC");
+    Promoter promoter("CatalogPromoter", "TAT");
+    Terminator terminator("CatalogTerminator", "TAG");
+    const SequenceLength first{ static_cast<std::int64_t>(gene.GetDnaSequenceText().size()) };
+    const SequenceLength second{ static_cast<std::int64_t>(promoter.GetDnaSequenceText().size()) };
+
+    auto total = first + second;
+    std::cout << first << " + " << second << " = " << total << '\n';
+    total += SequenceLength{ 2 };
+    std::cout << "После += 2: " << total << '\n';
+    std::cout << "Длины равны: " << (first == SequenceLength{ 4 }) << '\n';
+    std::cout << "Первая больше второй: " << (first > second) << '\n';
+
+    std::cout << "\n=== Вывод через базовую ссылку ===\n";
+    const BaseDnaComponent* components[] = { &gene, &promoter, &terminator };
+    for (const auto* component : components)
+    {
+        std::cout << *component << '\n';
+    }
+
+    std::cout << "\n=== Числовой шаблон ===\n";
+    std::cout << "Доля компонентов: " << Percentage(2, 4) << "%\n";
+    std::cout << "Доля условного показателя: " << Percentage(1.5, 6.0) << "%\n";
+    // std::cout << Percentage(std::string{ "1" }, std::string{ "2" }) << '\n';
+
+    std::cout << "\n=== Шаблонный каталог ===\n";
+    ComponentCatalog<Gene> genes;
+    genes.Add(std::make_unique<Gene>(gene));
+    genes.Get(0).ActivateExpression();
+
+    ComponentCatalog<Promoter> promoters;
+    promoters.Add(std::make_unique<Promoter>(promoter));
+    std::cout << "Гены: " << genes.CountActive() << " из " << genes.Size() << '\n';
+    std::cout << "Промоторы: " << promoters.CountActive() << " из " << promoters.Size() << '\n';
+
+    ComponentCatalog<IActivatable> activeComponents;
+    activeComponents.TakeAll(genes);
+    activeComponents.TakeAll(promoters);
+    std::cout << "Общий каталог: " << activeComponents.Size() << '\n';
+    std::cout << "Активные: " << activeComponents.CountActive() << '\n';
+    std::cout << "Исходные каталоги: " << genes.Size() << ", " << promoters.Size() << '\n';
+    // ComponentCatalog<Terminator> invalid;
+    std::cout << std::noboolalpha;
 }
 } // namespace
 
@@ -370,7 +427,8 @@ int main()
     model.SetSimulationMode(std::make_unique<DetailedSimulation>());
     model.Simulate();
 
-    std::cout << "Демонстрация лабораторной работы № 5 завершена\n";
+    DemonstrateStaticPolymorphism();
+    std::cout << "Демонстрация лабораторной работы № 6 завершена\n";
 
     return 0;
 }
