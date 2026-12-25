@@ -46,6 +46,11 @@ bool DnaSequence::IsValidSequence(const std::string& sequence)
     return true;
 }
 
+bool DnaSequence::ContainsMotif(char nucleotide) const
+{
+    return m_sequence.find(nucleotide) != std::string::npos;
+}
+
 bool DnaSequence::ContainsMotif(const std::string& motif) const
 {
     if (motif.empty())

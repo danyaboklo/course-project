@@ -29,6 +29,8 @@ public:
 
     [[nodiscard]] bool Validate() const;
 
+    [[nodiscard]] bool ContainsMotif(char nucleotide) const;
+
     [[nodiscard]] bool ContainsMotif(const std::string& motif) const;
 
     [[nodiscard]] const std::string& GetSequence() const;
