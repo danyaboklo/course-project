@@ -1,6 +1,7 @@
 #include "BaseDnaComponent.hpp"
 #include "DnaSequence.hpp"
 #include "Gene.hpp"
+#include "IActivatable.hpp"
 #include "GeneticConstruction.hpp"
 #include "Promoter.hpp"
 #include "Terminator.hpp"
@@ -9,6 +10,29 @@
 #include <memory>
 #include <string>
 #include <utility>
+
+namespace
+{
+void ActivateAndReport(IActivatable& component)
+{
+    component.Activate();
+    std::cout << "Активен через интерфейс: "
+              << (component.IsActive() ? "да" : "нет") << '\n';
+    component.Deactivate();
+}
+
+void TryActivate(BaseDnaComponent& component)
+{
+    if (auto* activatable = dynamic_cast<IActivatable*>(&component))
+    {
+        ActivateAndReport(*activatable);
+    }
+    else
+    {
+        std::cout << component.GetName() << ": активация не предусмотрена\n";
+    }
+}
+} // namespace
 
 int main()
 {
@@ -280,7 +304,23 @@ int main()
 
     std::cout << "\nВсего создано компонентов ДНК: "
               << BaseDnaComponent::GetCreatedCount() << '\n';
-    std::cout << "Демонстрация лабораторной работы № 4 завершена\n";
+    std::cout << "\n=== Интерфейс и связывание ===\n";
+    Gene interfaceGene("InterfaceGene", "ATGC");
+    Promoter interfacePromoter("InterfacePromoter", "TATA");
+    Terminator interfaceTerminator("InterfaceTerminator", "TAG");
+    BaseDnaComponent& base = interfaceGene;
+
+    std::cout << "Раннее связывание (база): " << base.GetKind() << '\n';
+    std::cout << "Раннее связывание (наследник): " << interfaceGene.GetKind() << '\n';
+    std::cout << "Позднее связывание: " << base.GetComponentType() << '\n';
+
+    BaseDnaComponent* items[] = { &interfaceGene, &interfacePromoter, &interfaceTerminator };
+    for (auto* item : items)
+    {
+        TryActivate(*item);
+    }
+
+    std::cout << "Демонстрация лабораторной работы № 5 завершена\n";
 
     return 0;
 }

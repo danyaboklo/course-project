@@ -52,6 +52,11 @@ protected:
 public:
     virtual ~BaseDnaComponent();
 
+    [[nodiscard]] std::string GetKind() const
+    {
+        return "Компонент ДНК";
+    }
+
     [[nodiscard]] virtual std::string GetComponentType() const = 0;
 
     [[nodiscard]] virtual std::string Describe() const;

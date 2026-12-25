@@ -31,6 +31,11 @@ public:
 
     ~Gene() override;
 
+    [[nodiscard]] std::string GetKind() const
+    {
+        return "Ген";
+    }
+
     [[nodiscard]] std::string GetComponentType() const override;
 
     [[nodiscard]] std::string Describe() const override;
