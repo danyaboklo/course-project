@@ -2,9 +2,8 @@
 
 #include <iostream>
 
-
 DnaSequence::DnaSequence(const std::string& sequence)
-    : sequence_{ sequence }
+    : m_sequence{ sequence }
 {
     if (!Validate())
     {
@@ -16,21 +15,19 @@ DnaSequence::DnaSequence(const std::string& sequence)
     }
 }
 
-
 DnaSequence::~DnaSequence()
 {
     std::cout << "Уничтожена последовательность ДНК\n";
 }
 
-
 bool DnaSequence::Validate() const
 {
-    if (sequence_.empty())
+    if (m_sequence.empty())
     {
         return false;
     }
 
-    for (const char nucleotide : sequence_)
+    for (const char nucleotide : m_sequence)
     {
         if (nucleotide != 'A' &&
             nucleotide != 'T' &&
@@ -44,7 +41,6 @@ bool DnaSequence::Validate() const
     return true;
 }
 
-
 bool DnaSequence::ContainsMotif(const std::string& motif) const
 {
     if (motif.empty())
@@ -52,13 +48,12 @@ bool DnaSequence::ContainsMotif(const std::string& motif) const
         return false;
     }
 
-    return sequence_.find(motif) != std::string::npos;
+    return m_sequence.find(motif) != std::string::npos;
 }
-
 
 void DnaSequence::PrintSequence() const
 {
     std::cout << "Последовательность ДНК: "
-              << sequence_
+              << m_sequence
               << std::endl;
 }

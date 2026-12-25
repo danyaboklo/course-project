@@ -12,16 +12,16 @@
 class DnaSequence
 {
 private:
-    std::string sequence_;
+    std::string m_sequence{};
 
 public:
     DnaSequence(const std::string& sequence);
 
     ~DnaSequence();
 
-    bool Validate() const;
+    [[nodiscard]] bool Validate() const;
 
-    bool ContainsMotif(const std::string& motif) const;
+    [[nodiscard]] bool ContainsMotif(const std::string& motif) const;
 
     void PrintSequence() const;
 };
