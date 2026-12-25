@@ -1,5 +1,5 @@
 public class DnaSequence {
-    private final String sequence;
+    private String sequence;
 
     public DnaSequence(String sequence) {
         if (sequence == null) {
@@ -10,7 +10,7 @@ public class DnaSequence {
 
         this.sequence = sequence;
 
-        if (!isValidSequence()) {
+        if (!isValidSequence(sequence)) {
             System.out.println(
                 "Ошибка: некорректная последовательность ДНК"
             );
@@ -21,12 +21,42 @@ public class DnaSequence {
         }
     }
 
-    public boolean validate() {
-        return isValidSequence();
+    // Конструктор копирования
+    public DnaSequence(DnaSequence source) {
+        this(requireSequence(source));
     }
 
-    private boolean isValidSequence() {
-        if (sequence.isEmpty()) {
+    private static String requireSequence(DnaSequence source) {
+        if (source == null) {
+            throw new IllegalArgumentException(
+                "Источник копирования не может быть null"
+            );
+        }
+
+        return source.sequence;
+    }
+
+    public String getSequence() {
+        return sequence;
+    }
+
+    // Контролируемое изменение последовательности
+    public void setSequence(String sequence) {
+        if (!isValidSequence(sequence)) {
+            throw new IllegalArgumentException(
+                "Некорректная последовательность ДНК"
+            );
+        }
+
+        this.sequence = sequence;
+    }
+
+    public boolean validate() {
+        return isValidSequence(sequence);
+    }
+
+    private static boolean isValidSequence(String sequence) {
+        if (sequence == null || sequence.isEmpty()) {
             return false;
         }
 
