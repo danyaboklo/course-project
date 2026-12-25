@@ -4,7 +4,6 @@
 
 #include <iostream>
 
-
 int main()
 {
     std::cout << "=== Статический объект ===\n";
@@ -15,7 +14,6 @@ int main()
     );
 
     staticGene.PrintInfo();
-
 
     std::cout << "\n=== Композиция ===\n";
 
@@ -32,7 +30,6 @@ int main()
         gene.DeactivateExpression();
     }
 
-
     std::cout << "\n=== Агрегация ===\n";
 
     // Демонстрация агрегации:
@@ -41,7 +38,6 @@ int main()
         "Insulin",
         "ATGC"
     );
-
 
     {
         GeneticConstruction construction(
@@ -54,7 +50,6 @@ int main()
         construction.Simulate();
     }
 
-
     // После удаления GeneticConstruction объект Gene продолжает существовать.
     std::cout << "Ген всё ещё существует:\n";
 
@@ -63,7 +58,6 @@ int main()
     // Удаление объекта, созданного через new.
     delete externalGene;
     externalGene = nullptr;
-
 
     std::cout << "\n=== Проверка правила ===\n";
 
@@ -77,7 +71,6 @@ int main()
     // Некорректная последовательность ДНК.
     DnaSequence incorrect("ATGX");
 
-
     std::cout << "\n=== Нарушение правила конструкции ===\n";
 
     {
@@ -88,7 +81,6 @@ int main()
 
         invalidConstruction.Simulate();
     }
-
 
     std::cout << "\n=== new/delete ===\n";
 
@@ -103,7 +95,6 @@ int main()
     delete dynamicGene;
     dynamicGene = nullptr;
 
-
     std::cout << "\n=== Ссылка и указатель ===\n";
 
     Gene gene(
@@ -111,41 +102,37 @@ int main()
         "ATGC"
     );
 
-
     // Работа с объектом через ссылку.
     Gene& reference = gene;
     reference.PrintInfo();
 
-
     // Работа с объектом через указатель.
     Gene* pointer = &gene;
     pointer->PrintInfo();
-
 
     std::cout << "\n=== Массив объектов ===\n";
 
     // Локальный массив объектов класса.
     Gene genes[2] =
     {
-        {"Gene1", "ATGC"},
-        {"Gene2", "ATGC"}
+        { "Gene1", "ATGC" },
+        { "Gene2", "ATGC" }
     };
-
 
     std::cout << "\n=== Динамический массив объектов ===\n";
 
     // Динамический массив объектов класса.
     Gene* dynamicArray = new Gene[2]
     {
-        {"ArrayGene1", "ATGC"},
-        {"ArrayGene2", "ATGC"}
+        { "ArrayGene1", "ATGC" },
+        { "ArrayGene2", "ATGC" }
     };
 
     dynamicArray[0].PrintInfo();
     dynamicArray[1].PrintInfo();
 
     delete[] dynamicArray;
-
+    dynamicArray = nullptr;
 
     std::cout << "\n=== Массив динамических объектов ===\n";
 
@@ -155,12 +142,14 @@ int main()
     dynamicGenes[0] = new Gene("GeneA", "ATGC");
     dynamicGenes[1] = new Gene("GeneB", "ATGC");
 
-
     delete dynamicGenes[0];
+    dynamicGenes[0] = nullptr;
+
     delete dynamicGenes[1];
+    dynamicGenes[1] = nullptr;
 
     delete[] dynamicGenes;
-
+    dynamicGenes = nullptr;
 
     return 0;
 }

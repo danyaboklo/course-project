@@ -4,56 +4,53 @@
 
 #include <iostream>
 
-
 GeneticConstruction::GeneticConstruction(
     const std::string& name,
     Gene* gene)
-    : name_{ name },
-      gene_{ gene }
+    : m_name{ name }
+    , m_gene{ gene }
 {
-    if (name_.empty())
+    if (m_name.empty())
     {
         std::cout << "Ошибка: имя конструкции не может быть пустым"
                   << std::endl;
     }
 
-    if (gene_ == nullptr)
+    if (m_gene == nullptr)
     {
         std::cout << "Ошибка: конструкция не содержит ген"
                   << std::endl;
     }
 
     std::cout << "Создана генетическая конструкция: "
-              << name_
+              << m_name
               << std::endl;
 }
-
 
 GeneticConstruction::~GeneticConstruction()
 {
     std::cout << "Удалена генетическая конструкция: "
-              << name_
+              << m_name
               << std::endl;
 }
 
-
 bool GeneticConstruction::CheckConstruction() const
 {
-    if (name_.empty())
+    if (m_name.empty())
     {
         std::cout << "Ошибка: имя конструкции не задано"
                   << std::endl;
         return false;
     }
 
-    if (gene_ == nullptr)
+    if (m_gene == nullptr)
     {
         std::cout << "Ошибка: конструкция не содержит ген"
                   << std::endl;
         return false;
     }
 
-    if (!gene_->Validate())
+    if (!m_gene->Validate())
     {
         std::cout << "Ошибка: ген не прошёл проверку"
                   << std::endl;
@@ -66,7 +63,6 @@ bool GeneticConstruction::CheckConstruction() const
     return true;
 }
 
-
 void GeneticConstruction::Simulate() const
 {
     if (!CheckConstruction())
@@ -77,20 +73,19 @@ void GeneticConstruction::Simulate() const
     }
 
     std::cout << "Моделирование конструкции "
-              << name_
+              << m_name
               << " выполнено"
               << std::endl;
 }
 
-
 void GeneticConstruction::PrintInfo() const
 {
     std::cout << "Конструкция: "
-              << name_
+              << m_name
               << std::endl;
 
-    if (gene_ != nullptr)
+    if (m_gene != nullptr)
     {
-        gene_->PrintInfo();
+        m_gene->PrintInfo();
     }
 }

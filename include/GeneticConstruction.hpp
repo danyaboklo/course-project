@@ -13,8 +13,9 @@ class Gene;
 class GeneticConstruction
 {
 private:
-    std::string name_;
-    Gene* gene_;
+    std::string m_name{};
+    // Невладеющий указатель: внешний Gene должен оставаться доступным.
+    Gene* m_gene{ nullptr };
 
 public:
     GeneticConstruction(const std::string& name, Gene* gene);
