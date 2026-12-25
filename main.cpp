@@ -6,163 +6,113 @@
 #include <memory>
 #include <utility>
 
-
 int main()
 {
     std::cout << "=== Статический объект ===\n";
-
-    static Gene staticGene(
-        "StaticGene",
-        "ATGC"
-    );
-
+    static Gene staticGene("StaticGene", "ATGC");
     staticGene.PrintInfo();
 
-
     std::cout << "\n=== Композиция ===\n";
-
-    // Демонстрация композиции:
-    // DnaSequence является частью Gene и уничтожается вместе с ним.
     {
-        Gene gene(
-            "FluorescentProtein",
-            "ATGC"
-        );
-
+        Gene gene("FluorescentProtein", "ATGC");
         gene.PrintInfo();
         gene.ActivateExpression();
         gene.DeactivateExpression();
     }
 
-
-    std::cout << "\n=== Агрегация ===\n";
-
-    // Создаём внешний объект Gene через shared_ptr.
-    std::shared_ptr<Gene> externalGene =
-        std::make_shared<Gene>("Insulin", "ATGC");
-
-    std::cout << "Количество владельцев: "
-            << externalGene.use_count()
-            << std::endl;
-
+    std::cout << "\n=== Агрегация и shared_ptr ===\n";
+    auto externalGene = std::make_shared<Gene>("Insulin", "ATGC");
+    std::cout << "Количество владельцев: " << externalGene.use_count() << '\n';
     {
-        GeneticConstruction construction(
-            "Medical construction",
-            externalGene
-        );
-
-        // weak_ptr внутри конструкции не увеличивает счётчик владельцев.
+        GeneticConstruction construction("Medical construction", externalGene);
         std::cout << "Количество владельцев после передачи в конструкцию: "
-                << externalGene.use_count()
-                << std::endl;
-
-        construction.CheckConstruction();
+                  << externalGene.use_count() << '\n';
         construction.PrintInfo();
         construction.Simulate();
 
-        // Демонстрация копирования shared_ptr.
         {
-            std::shared_ptr<Gene> sharedGeneCopy = externalGene;
-
+            auto sharedGeneCopy = externalGene;
             std::cout << "Количество владельцев после копирования: "
-                      << externalGene.use_count()
-                      << std::endl;
+                      << externalGene.use_count() << '\n';
         }
-
-        // После уничтожения копии счётчик уменьшается.
         std::cout << "Количество владельцев после уничтожения копии: "
-                << externalGene.use_count()
-                << std::endl;
+                  << externalGene.use_count() << '\n';
     }
 
-
-    // Конструкция уничтожена, но Gene продолжает существовать.
     std::cout << "Ген всё ещё существует:\n";
-
     externalGene->PrintInfo();
+    std::cout << "Сброс последнего владельца Insulin:\n";
+    externalGene.reset();
 
-
-    // Демонстрация работы weak_ptr после уничтожения объекта.
+    std::cout << "\n=== weak_ptr ===\n";
     {
-        std::shared_ptr<Gene> temporaryGene =
-            std::make_shared<Gene>("TemporaryGene", "ATGC");
+        auto temporaryGene = std::make_shared<Gene>("TemporaryGene", "ATGC");
+        GeneticConstruction temporaryConstruction("Temporary construction", temporaryGene);
 
-        GeneticConstruction temporaryConstruction(
-            "Temporary construction",
-            temporaryGene
-        );
-
-        // Уничтожаем последнего владельца Gene.
+        // PrintInfo и Simulate получают временного владельца через lock().
+        temporaryConstruction.PrintInfo();
+        temporaryConstruction.Simulate();
         temporaryGene.reset();
 
-        // weak_ptr больше не может получить доступ к Gene.
-        temporaryConstruction.CheckConstruction();
+        // После уничтожения гена lock() больше не даёт доступа к объекту.
         temporaryConstruction.PrintInfo();
+        temporaryConstruction.Simulate();
     }
 
+    std::cout << "\n=== Проверка правила ===\n";
+    {
+        DnaSequence correct("ATGC");
+        std::cout << "Содержит TGC: " << (correct.ContainsMotif("TGC") ? "да" : "нет") << '\n';
+        DnaSequence incorrect("ATGX");
+        auto invalidGene = std::make_shared<Gene>("InvalidGene", "ATGX");
+        invalidGene->ActivateExpression();
+        GeneticConstruction invalidConstruction("Invalid construction", invalidGene);
+        invalidConstruction.Simulate();
 
-        std::cout << "\n=== Уникальное владение ===\n";
+        GeneticConstruction emptyConstruction("Empty construction", {});
+        emptyConstruction.Simulate();
+    }
 
+    std::cout << "\n=== Уникальное владение ===\n";
+    {
+        auto dynamicGene = std::make_unique<Gene>("DynamicGene", "ATGC");
+        dynamicGene->PrintInfo();
         {
-            std::unique_ptr<Gene> dynamicGene =
-                std::make_unique<Gene>("DynamicGene", "ATGC");
-
-            dynamicGene->PrintInfo();
-
-            // Передача владения через std::move.
+            auto transferredGene = std::move(dynamicGene);
+            if (!dynamicGene)
             {
-                std::unique_ptr<Gene> transferredGene =
-                    std::move(dynamicGene);
-
-                if (!dynamicGene)
-                {
-                    std::cout << "Исходный unique_ptr пуст после передачи владения"
-                            << std::endl;
-                }
-
-                transferredGene->PrintInfo();
-
-            } // Здесь объект Gene автоматически уничтожается.
-
-            std::cout << "Объект, переданный через move, уничтожен при выходе из блока"
-                    << std::endl;
+                std::cout << "Исходный unique_ptr пуст после передачи владения\n";
+            }
+            transferredGene->PrintInfo();
         }
-
-
+        std::cout << "Объект, переданный через move, уничтожен при выходе из блока\n";
+    }
 
     std::cout << "\n=== Массив объектов ===\n";
-
-    // Локальный массив объектов класса.
     Gene genes[2] =
     {
-        {"Gene1", "ATGC"},
-        {"Gene2", "ATGC"}
+        { "Gene1", "ATGC" },
+        { "Gene2", "ATGC" }
     };
-
     genes[0].PrintInfo();
     genes[1].PrintInfo();
 
-
     std::cout << "\n=== Динамический массив объектов ===\n";
-
-    // Динамический массив объектов класса.
-    std::unique_ptr<Gene[]> dynamicArray =
-        std::make_unique<Gene[]>(2);
-    dynamicArray[0].PrintInfo();
-    dynamicArray[1].PrintInfo();
-
+    {
+        auto dynamicArray = std::make_unique<Gene[]>(2);
+        dynamicArray[0].PrintInfo();
+        dynamicArray[1].PrintInfo();
+    }
 
     std::cout << "\n=== Массив динамических объектов ===\n";
-
-    // Массив указателей на динамически созданные объекты.
-    std::unique_ptr<Gene> dynamicGenes[2];
-
-    dynamicGenes[0] = std::make_unique<Gene>("GeneA", "ATGC");
-    dynamicGenes[1] = std::make_unique<Gene>("GeneB", "ATGC");
-
-
-    dynamicGenes[0]->PrintInfo();
-    dynamicGenes[1]->PrintInfo();
+    {
+        // Внешний умный указатель владеет массивом, каждый элемент — своим геном.
+        auto dynamicGenes = std::make_unique<std::unique_ptr<Gene>[]>(2);
+        dynamicGenes[0] = std::make_unique<Gene>("GeneA", "ATGC");
+        dynamicGenes[1] = std::make_unique<Gene>("GeneB", "ATGC");
+        dynamicGenes[0]->PrintInfo();
+        dynamicGenes[1]->PrintInfo();
+    }
 
     return 0;
 }

@@ -18,13 +18,13 @@ private:
     bool m_expressionActive{ false };
 
 public:
+    Gene();
+
     Gene(const std::string& name, const std::string& sequence);
 
     ~Gene();
 
-    Gene();
-
-    bool Validate() const;
+    [[nodiscard]] bool Validate() const;
 
     void ActivateExpression();
 

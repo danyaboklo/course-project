@@ -17,17 +17,17 @@ class GeneticConstruction
 {
 private:
     std::string m_name{};
+    // Наблюдатель: время жизни гена определяют внешние владельцы.
     std::weak_ptr<Gene> m_gene{};
 
 public:
     GeneticConstruction(
         const std::string& name,
-        const std::shared_ptr<Gene>& gene
-    );
+        const std::shared_ptr<Gene>& gene);
 
     ~GeneticConstruction();
 
-    bool CheckConstruction() const;
+    [[nodiscard]] bool CheckConstruction() const;
 
     void Simulate() const;
 

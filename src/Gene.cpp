@@ -2,11 +2,9 @@
 
 #include <iostream>
 
-
 Gene::Gene(const std::string& name, const std::string& sequence)
-    : m_name{ name },
-      m_dnaSequence{ sequence },
-      m_expressionActive{ false }
+    : m_name{ name }
+    , m_dnaSequence{ sequence }
 {
     if (!Validate())
     {
@@ -20,7 +18,6 @@ Gene::Gene(const std::string& name, const std::string& sequence)
     }
 }
 
-
 Gene::~Gene()
 {
     std::cout << "Удалён ген: "
@@ -33,12 +30,10 @@ Gene::Gene()
 {
 }
 
-
 bool Gene::Validate() const
 {
     return !m_name.empty() && m_dnaSequence.Validate();
 }
-
 
 void Gene::ActivateExpression()
 {
@@ -57,7 +52,6 @@ void Gene::ActivateExpression()
               << std::endl;
 }
 
-
 void Gene::DeactivateExpression()
 {
     m_expressionActive = false;
@@ -67,7 +61,6 @@ void Gene::DeactivateExpression()
               << " деактивирована"
               << std::endl;
 }
-
 
 void Gene::PrintInfo() const
 {

@@ -5,12 +5,11 @@
 #include <iostream>
 #include <memory>
 
-
 GeneticConstruction::GeneticConstruction(
     const std::string& name,
     const std::shared_ptr<Gene>& gene)
-    : m_name{ name },
-      m_gene{ gene }
+    : m_name{ name }
+    , m_gene{ gene }
 {
     if (m_name.empty())
     {
@@ -29,14 +28,12 @@ GeneticConstruction::GeneticConstruction(
               << std::endl;
 }
 
-
 GeneticConstruction::~GeneticConstruction()
 {
     std::cout << "Удалена генетическая конструкция: "
               << m_name
               << std::endl;
 }
-
 
 bool GeneticConstruction::CheckConstruction() const
 {
@@ -69,7 +66,6 @@ bool GeneticConstruction::CheckConstruction() const
     return true;
 }
 
-
 void GeneticConstruction::Simulate() const
 {
     if (!CheckConstruction())
@@ -84,7 +80,6 @@ void GeneticConstruction::Simulate() const
               << " выполнено"
               << std::endl;
 }
-
 
 void GeneticConstruction::PrintInfo() const
 {
