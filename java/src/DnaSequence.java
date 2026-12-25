@@ -1,12 +1,8 @@
-
-public class DnaSequence
-{
+public class DnaSequence {
     private final String sequence;
 
-    public DnaSequence(String sequence)
-    {
-        if (sequence == null)
-        {
+    public DnaSequence(String sequence) {
+        if (sequence == null) {
             throw new IllegalArgumentException(
                 "Последовательность ДНК не может быть null"
             );
@@ -14,36 +10,33 @@ public class DnaSequence
 
         this.sequence = sequence;
 
-        if (!validate())
-        {
+        if (!isValidSequence()) {
             System.out.println(
                 "Ошибка: некорректная последовательность ДНК"
             );
-        }
-        else
-        {
+        } else {
             System.out.println(
                 "Создана последовательность ДНК"
             );
         }
     }
 
-    public boolean validate()
-    {
-        if (sequence.isEmpty())
-        {
+    public boolean validate() {
+        return isValidSequence();
+    }
+
+    private boolean isValidSequence() {
+        if (sequence.isEmpty()) {
             return false;
         }
 
-        for (int i = 0; i < sequence.length(); i++)
-        {
+        for (int i = 0; i < sequence.length(); i++) {
             char nucleotide = sequence.charAt(i);
 
             if (nucleotide != 'A' &&
                 nucleotide != 'T' &&
                 nucleotide != 'G' &&
-                nucleotide != 'C')
-            {
+                nucleotide != 'C') {
                 return false;
             }
         }
@@ -51,24 +44,20 @@ public class DnaSequence
         return true;
     }
 
-    public boolean containsMotif(String motif)
-    {
-        if (motif == null || motif.isEmpty())
-        {
+    public boolean containsMotif(String motif) {
+        if (motif == null || motif.isEmpty()) {
             return false;
         }
 
         return sequence.contains(motif);
     }
 
-    public void printSequence()
-    {
+    public void printSequence() {
         System.out.println(toString());
     }
 
     @Override
-    public String toString()
-    {
+    public String toString() {
         return "Последовательность ДНК: " + sequence;
     }
 }

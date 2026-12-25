@@ -1,23 +1,18 @@
-
-public class GeneticConstruction
-{
+public class GeneticConstruction {
     private final String name;
     private final Gene gene;
 
-    public GeneticConstruction(String name, Gene gene)
-    {
+    public GeneticConstruction(String name, Gene gene) {
         this.name = name;
         this.gene = gene;
 
-        if (name == null || name.isEmpty())
-        {
+        if (name == null || name.isEmpty()) {
             System.out.println(
                 "Ошибка: имя конструкции не может быть пустым"
             );
         }
 
-        if (gene == null)
-        {
+        if (gene == null) {
             System.out.println(
                 "Ошибка: конструкция не содержит ген"
             );
@@ -28,26 +23,22 @@ public class GeneticConstruction
         );
     }
 
-    public boolean checkConstruction()
-    {
-        if (name == null || name.isEmpty())
-        {
+    public boolean checkConstruction() {
+        if (name == null || name.isEmpty()) {
             System.out.println(
                 "Ошибка: имя конструкции не задано"
             );
             return false;
         }
 
-        if (gene == null)
-        {
+        if (gene == null) {
             System.out.println(
                 "Ошибка: конструкция не содержит ген"
             );
             return false;
         }
 
-        if (!gene.validate())
-        {
+        if (!gene.validate()) {
             System.out.println(
                 "Ошибка: ген не прошёл проверку"
             );
@@ -61,10 +52,8 @@ public class GeneticConstruction
         return true;
     }
 
-    public void simulate()
-    {
-        if (!checkConstruction())
-        {
+    public void simulate() {
+        if (!checkConstruction()) {
             System.out.println(
                 "Моделирование конструкции не выполнено"
             );
@@ -76,16 +65,12 @@ public class GeneticConstruction
         );
     }
 
-    public void printInfo()
-    {
+    public void printInfo() {
         System.out.println(toString());
 
-        if (gene != null)
-        {
+        if (gene != null) {
             gene.printInfo();
-        }
-        else
-        {
+        } else {
             System.out.println(
                 "Связанный ген не существует"
             );
@@ -93,8 +78,7 @@ public class GeneticConstruction
     }
 
     @Override
-    public String toString()
-    {
+    public String toString() {
         return "Конструкция: " + name;
     }
 }

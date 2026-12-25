@@ -1,37 +1,32 @@
-
-public class Gene
-{
+public class Gene {
     private final String name;
     private final DnaSequence dnaSequence;
     private boolean expressionActive;
 
-    public Gene(String name, String sequence)
-    {
+    public Gene(String name, String sequence) {
         this.name = name;
         this.dnaSequence = new DnaSequence(sequence);
         this.expressionActive = false;
 
-        if (!validate())
-        {
+        if (!isValidGene()) {
             System.out.println("Ошибка: некорректный ген");
-        }
-        else
-        {
+        } else {
             System.out.println("Создан ген: " + name);
         }
     }
 
-    public boolean validate()
-    {
+    public boolean validate() {
+        return isValidGene();
+    }
+
+    private boolean isValidGene() {
         return name != null &&
                !name.isEmpty() &&
                dnaSequence.validate();
     }
 
-    public void activateExpression()
-    {
-        if (!validate())
-        {
+    public void activateExpression() {
+        if (!validate()) {
             System.out.println(
                 "Ошибка: экспрессия некорректного гена невозможна"
             );
@@ -45,8 +40,7 @@ public class Gene
         );
     }
 
-    public void deactivateExpression()
-    {
+    public void deactivateExpression() {
         expressionActive = false;
 
         System.out.println(
@@ -54,14 +48,12 @@ public class Gene
         );
     }
 
-    public void printInfo()
-    {
+    public void printInfo() {
         System.out.println(toString());
     }
 
     @Override
-    public String toString()
-    {
+    public String toString() {
         return "Ген: " + name + "\n" +
                "Экспрессия: " +
                (expressionActive ? "активна" : "неактивна") +
