@@ -11,7 +11,10 @@
 #include "Promoter.hpp"
 #include "Terminator.hpp"
 
+#include <algorithm>
+#include <array>
 #include <iostream>
+#include <vector>
 #include <memory>
 #include <string>
 #include <utility>
@@ -84,11 +87,11 @@ void DemonstrateStaticPolymorphism()
     std::cout << "Первая больше второй: " << (first > second) << '\n';
 
     std::cout << "\n=== Вывод через базовую ссылку ===\n";
-    const BaseDnaComponent* components[] = { &gene, &promoter, &terminator };
-    for (const auto* component : components)
+    const std::array<const BaseDnaComponent*, 3> components{ &gene, &promoter, &terminator };
+    std::ranges::for_each(components, [](const auto* component)
     {
         std::cout << *component << '\n';
-    }
+    });
 
     std::cout << "\n=== Числовой шаблон ===\n";
     std::cout << "Доля компонентов: " << Percentage(2, 4) << "%\n";
@@ -218,43 +221,38 @@ int main()
     }
 
     std::cout << "\n=== Массив объектов ===\n";
-    Gene genes[2] =
-    {
-        { "Gene1", "ATGC" },
-        { "Gene2", "ATGC" }
+    const std::array<Gene, 2> genes{
+        Gene{ "Gene1", "ATGC" },
+        Gene{ "Gene2", "ATGC" }
     };
-    genes[0].PrintInfo();
-    genes[1].PrintInfo();
+    std::ranges::for_each(genes, [](const Gene& gene) { gene.PrintInfo(); });
 
-    std::cout << "\n=== Динамический массив объектов ===\n";
+    std::cout << "\n=== Вектор объектов ===\n";
     {
-        auto dynamicArray = std::make_unique<Gene[]>(2);
-        dynamicArray[0].PrintInfo();
-        dynamicArray[1].PrintInfo();
+        const std::vector<Gene> dynamicArray(2);
+        std::ranges::for_each(dynamicArray, [](const Gene& gene) { gene.PrintInfo(); });
     }
 
-    std::cout << "\n=== Массив динамических объектов ===\n";
+    std::cout << "\n=== Вектор динамических объектов ===\n";
     {
-        // Внешний умный указатель владеет массивом, каждый элемент — своим геном.
-        auto dynamicGenes = std::make_unique<std::unique_ptr<Gene>[]>(2);
-        dynamicGenes[0] = std::make_unique<Gene>("GeneA", "ATGC");
-        dynamicGenes[1] = std::make_unique<Gene>("GeneB", "ATGC");
-        dynamicGenes[0]->PrintInfo();
-        dynamicGenes[1]->PrintInfo();
+        // Вектор владеет умными указателями, каждый указатель — своим геном.
+        std::vector<std::unique_ptr<Gene>> dynamicGenes;
+        dynamicGenes.push_back(std::make_unique<Gene>("GeneA", "ATGC"));
+        dynamicGenes.push_back(std::make_unique<Gene>("GeneB", "ATGC"));
+        std::ranges::for_each(dynamicGenes, [](const auto& gene) { gene->PrintInfo(); });
     }
 
     std::cout << "\n=== Абстрактный базовый класс и полиморфизм ===\n";
-    std::unique_ptr<BaseDnaComponent> components[] = {
-        std::make_unique<Gene>("InsulinGene", "ATGC"),
-        std::make_unique<Promoter>("MainPromoter", "TATA"),
-        std::make_unique<Terminator>("MainTerminator", "TAG")
-    };
+    std::vector<std::unique_ptr<BaseDnaComponent>> components;
+    components.push_back(std::make_unique<Gene>("InsulinGene", "ATGC"));
+    components.push_back(std::make_unique<Promoter>("MainPromoter", "TATA"));
+    components.push_back(std::make_unique<Terminator>("MainTerminator", "TAG"));
 
-    for (const std::unique_ptr<BaseDnaComponent>& component : components)
+    std::ranges::for_each(components, [](const auto& component)
     {
         std::cout << "Тип компонента: " << component->GetComponentType() << '\n';
         component->PrintInfo();
-    }
+    });
 
     std::cout << "\n=== Специфические методы наследников ===\n";
     Gene insulinGene("ExpressionGene", "ATGC");
@@ -414,11 +412,8 @@ int main()
     std::cout << "Раннее связывание (наследник): " << interfaceGene.GetKind() << '\n';
     std::cout << "Позднее связывание: " << base.GetComponentType() << '\n';
 
-    BaseDnaComponent* items[] = { &interfaceGene, &interfacePromoter, &interfaceTerminator };
-    for (auto* item : items)
-    {
-        TryActivate(*item);
-    }
+    const std::array<BaseDnaComponent*, 3> items{ &interfaceGene, &interfacePromoter, &interfaceTerminator };
+    std::ranges::for_each(items, [](auto* item) { TryActivate(*item); });
 
     std::cout << "\n=== Динамическое конфигурирование ===\n";
     auto modelGene = std::make_shared<Gene>("ModelGene", "ATGC");
