@@ -1,4 +1,5 @@
 #include "Terminator.hpp"
+#include "GeneticRuleError.hpp"
 
 #include <iostream>
 #include <memory>
@@ -53,15 +54,14 @@ void Terminator::TerminateTranscription()
 {
     if (!Validate())
     {
-        std::cout << "Ошибка: невозможно завершить транскрипцию\n";
-        return;
+        throw GeneticRuleError("Невозможно завершить транскрипцию");
     }
 
     m_transcriptionTerminated = true;
     std::cout << "Транскрипция завершена терминатором " << GetName() << '\n';
 }
 
-Terminator::~Terminator()
+Terminator::~Terminator() noexcept
 {
     if (IsMovedFrom())
     {

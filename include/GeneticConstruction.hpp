@@ -24,6 +24,8 @@ private:
     std::weak_ptr<Gene> m_gene{};
     std::unique_ptr<ISimulationMode> m_mode{};
 
+    [[nodiscard]] std::shared_ptr<Gene> RequireValidGene() const;
+
 public:
     GeneticConstruction(
         const std::string& name,

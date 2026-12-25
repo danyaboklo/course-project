@@ -2,6 +2,7 @@
 #include "DnaSequence.hpp"
 #include "Gene.hpp"
 #include "GeneticConstruction.hpp"
+#include "GeneticRuleError.hpp"
 #include "Promoter.hpp"
 #include "Terminator.hpp"
 
@@ -37,7 +38,7 @@ int main()
         original.UpdateDnaSequence("ATGX");
         assert(false);
     }
-    catch (const std::invalid_argument&)
+    catch (const InvalidSequenceError&)
     {
         assert(original.GetDnaSequenceText() == "GGGG");
     }
@@ -89,6 +90,14 @@ int main()
     GeneticConstruction construction("Test", owner);
     assert(construction.CheckConstruction() && owner.use_count() == 1);
     owner.reset();
-    assert(!construction.CheckConstruction());
+    try
+    {
+        (void)construction.CheckConstruction();
+        assert(false);
+    }
+    catch (const InvalidConstructionError& error)
+    {
+        assert(error.what()[0] != '\0');
+    }
     std::cout << "ЛР4 C++: все проверки пройдены\n";
 }

@@ -4,6 +4,7 @@
 #include "IActivatable.hpp"
 #include "SimulationModes.hpp"
 #include "GeneticConstruction.hpp"
+#include "GeneticRuleError.hpp"
 #include "Promoter.hpp"
 #include "Terminator.hpp"
 
@@ -14,6 +15,29 @@
 
 namespace
 {
+template<typename Action>
+void RunRuleAction(const char* title, Action action)
+{
+    std::cout << title << '\n';
+    try
+    {
+        action();
+        std::cout << "Действие выполнено\n";
+    }
+    catch (const InvalidSequenceError& error)
+    {
+        std::cout << "Отклонена последовательность: " << error.what() << '\n';
+    }
+    catch (const InvalidConstructionError& error)
+    {
+        std::cout << "Моделирование отменено: " << error.what() << '\n';
+    }
+    catch (const GeneticRuleError& error)
+    {
+        std::cout << "Нарушено правило: " << error.what() << '\n';
+    }
+}
+
 void ActivateAndReport(IActivatable& component)
 {
     component.Activate();
@@ -86,21 +110,39 @@ int main()
 
         // После уничтожения гена lock() больше не даёт доступа к объекту.
         temporaryConstruction.PrintInfo();
-        temporaryConstruction.Simulate();
+        RunRuleAction("Проверка после утраты гена", [&]
+        {
+            temporaryConstruction.Simulate();
+        });
     }
 
     std::cout << "\n=== Проверка правила ===\n";
     {
         DnaSequence correct("ATGC");
         std::cout << "Содержит TGC: " << (correct.ContainsMotif("TGC") ? "да" : "нет") << '\n';
-        DnaSequence incorrect("ATGX");
-        auto invalidGene = std::make_shared<Gene>("InvalidGene", "ATGX");
-        invalidGene->ActivateExpression();
-        GeneticConstruction invalidConstruction("Invalid construction", invalidGene);
-        invalidConstruction.Simulate();
-
-        GeneticConstruction emptyConstruction("Empty construction", {});
-        emptyConstruction.Simulate();
+        RunRuleAction("Корректная последовательность", [&]
+        {
+            correct.SetSequence("GGGG");
+        });
+        RunRuleAction("Некорректная последовательность", []
+        {
+            DnaSequence incorrect("ATGX");
+        });
+        RunRuleAction("Пустое имя гена", []
+        {
+            Gene unnamed("", "ATGC");
+        });
+        RunRuleAction("Конструкция без гена", []
+        {
+            GeneticConstruction emptyConstruction("Empty construction", {});
+            emptyConstruction.Simulate();
+        });
+        RunRuleAction("Активация перемещённого гена", []
+        {
+            Gene source("Source", "ATGC");
+            Gene target(std::move(source));
+            source.ActivateExpression();
+        });
     }
 
     std::cout << "\n=== Уникальное владение ===\n";

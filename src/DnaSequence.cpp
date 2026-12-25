@@ -1,4 +1,5 @@
 #include "DnaSequence.hpp"
+#include "GeneticRuleError.hpp"
 
 #include <iostream>
 #include <stdexcept>
@@ -8,15 +9,13 @@ DnaSequence::DnaSequence(const std::string& sequence)
 {
     if (!Validate())
     {
-        std::cout << "Ошибка: некорректная последовательность ДНК\n";
+        throw InvalidSequenceError("Некорректная последовательность ДНК");
     }
-    else
-    {
-        std::cout << "Создана последовательность ДНК\n";
-    }
+
+    std::cout << "Создана последовательность ДНК\n";
 }
 
-DnaSequence::~DnaSequence()
+DnaSequence::~DnaSequence() noexcept
 {
     std::cout << "Уничтожена последовательность ДНК\n";
 }
@@ -66,7 +65,7 @@ void DnaSequence::SetSequence(const std::string& sequence)
 {
     if (!IsValidSequence(sequence))
     {
-        throw std::invalid_argument("Некорректная последовательность ДНК");
+        throw InvalidSequenceError("Некорректная последовательность ДНК");
     }
 
     m_sequence = sequence;

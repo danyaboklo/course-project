@@ -23,7 +23,7 @@ public:
 
     Promoter& operator=(Promoter&& other) noexcept;
 
-    ~Promoter() override;
+    ~Promoter() noexcept override;
 
     [[nodiscard]] std::string GetComponentType() const override;
 

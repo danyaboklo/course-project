@@ -29,7 +29,7 @@ public:
 
     Gene& operator=(Gene&& other) noexcept;
 
-    ~Gene() override;
+    ~Gene() noexcept override;
 
     [[nodiscard]] std::string GetKind() const
     {

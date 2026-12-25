@@ -1,4 +1,5 @@
 #include "Gene.hpp"
+#include "GeneticRuleError.hpp"
 
 #include <iostream>
 #include <memory>
@@ -13,14 +14,7 @@ Gene::Gene(std::string name, std::string sequence)
     : BaseDnaComponent(std::move(name), std::move(sequence))
     , m_expressionActive{ false }
 {
-    if (Validate())
-    {
-        std::cout << "Создан ген: " << GetName() << '\n';
-    }
-    else
-    {
-        std::cout << "Ошибка: некорректный ген\n";
-    }
+    std::cout << "Создан ген: " << GetName() << '\n';
 }
 
 Gene::Gene(const Gene& other)
@@ -68,7 +62,7 @@ Gene& Gene::operator=(Gene&& other) noexcept
     return *this;
 }
 
-Gene::~Gene()
+Gene::~Gene() noexcept
 {
     if (IsMovedFrom())
     {
@@ -101,8 +95,7 @@ void Gene::ActivateExpression()
 {
     if (!Validate())
     {
-        std::cout << "Ошибка: экспрессия некорректного гена невозможна\n";
-        return;
+        throw GeneticRuleError("Экспрессия некорректного гена невозможна");
     }
 
     m_expressionActive = true;

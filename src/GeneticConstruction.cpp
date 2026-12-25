@@ -2,6 +2,7 @@
 
 #include "BaseDnaComponent.hpp"
 #include "Gene.hpp"
+#include "GeneticRuleError.hpp"
 #include "SimulationModes.hpp"
 
 #include <iostream>
@@ -24,17 +25,7 @@ GeneticConstruction::GeneticConstruction(
     , m_gene{ gene }
 {
     SetSimulationMode(std::move(mode));
-    if (m_name.empty())
-    {
-        std::cout << "Ошибка: имя конструкции не может быть пустым"
-                  << std::endl;
-    }
-
-    if (m_gene.expired())
-    {
-        std::cout << "Ошибка: конструкция не содержит ген"
-                  << std::endl;
-    }
+    (void)RequireValidGene();
 
     std::cout << "Создана генетическая конструкция: "
               << m_name
@@ -52,63 +43,50 @@ void GeneticConstruction::SetSimulationMode(std::unique_ptr<ISimulationMode> mod
 {
     if (!mode)
     {
-        throw std::invalid_argument("Режим симуляции не задан");
+        throw InvalidConstructionError("Режим симуляции не задан");
     }
 
     m_mode = std::move(mode);
 }
 
-bool GeneticConstruction::CheckConstruction() const
+std::shared_ptr<Gene> GeneticConstruction::RequireValidGene() const
 {
     if (m_name.empty())
     {
-        std::cout << "Ошибка: имя конструкции не задано"
-                  << std::endl;
-        return false;
+        throw InvalidConstructionError("Имя конструкции не задано");
     }
 
-    const std::shared_ptr<Gene> gene = m_gene.lock();
-
+    const auto gene = m_gene.lock();
     if (!gene)
     {
-        std::cout << "Ошибка: конструкция не содержит доступный ген"
-                  << std::endl;
-        return false;
+        throw InvalidConstructionError("Конструкция не содержит доступный ген");
     }
-
     if (!gene->Validate())
     {
-        std::cout << "Ошибка: ген не прошёл проверку"
-                  << std::endl;
-        return false;
+        throw InvalidConstructionError("Ген не прошёл проверку");
     }
 
-    std::cout << "Проверка конструкции пройдена"
-              << std::endl;
+    return gene;
+}
 
+bool GeneticConstruction::CheckConstruction() const
+{
+    (void)RequireValidGene();
+    std::cout << "Проверка конструкции пройдена\n";
     return true;
 }
 
 void GeneticConstruction::Simulate() const
 {
-    const auto gene = m_gene.lock();
-    if (!CheckConstruction())
-    {
-        std::cout << "Моделирование конструкции не выполнено"
-                  << std::endl;
-        return;
-    }
-
+    const auto gene = RequireValidGene();
     if (!m_mode)
     {
-        throw std::logic_error("Режим симуляции недоступен");
+        throw InvalidConstructionError("Режим симуляции недоступен");
     }
 
+    std::cout << "Проверка конструкции пройдена\n";
     std::cout << m_mode->Render(*gene) << '\n';
-    std::cout << "Моделирование конструкции "
-              << m_name
-              << " выполнено"
-              << std::endl;
+    std::cout << "Моделирование конструкции " << m_name << " выполнено\n";
 }
 
 void GeneticConstruction::PrintInfo() const

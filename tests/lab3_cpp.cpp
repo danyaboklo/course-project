@@ -1,21 +1,38 @@
 #include "DnaSequence.hpp"
 #include "Gene.hpp"
 #include "GeneticConstruction.hpp"
+#include "GeneticRuleError.hpp"
 
 #include <cassert>
 #include <iostream>
 #include <memory>
 #include <utility>
 
+template<typename Action>
+void ExpectRuleError(Action action)
+{
+    bool caught = false;
+    try
+    {
+        action();
+    }
+    catch (const GeneticRuleError& error)
+    {
+        assert(error.what()[0] != '\0');
+        caught = true;
+    }
+    assert(caught);
+}
+
 int main()
 {
     assert(DnaSequence("ATGC").Validate());
-    assert(!DnaSequence("").Validate());
-    assert(!DnaSequence("ATGX").Validate());
+    ExpectRuleError([] { DnaSequence invalid(""); });
+    ExpectRuleError([] { DnaSequence invalid("ATGX"); });
     assert(DnaSequence("ATGC").ContainsMotif("TGC"));
     assert(!DnaSequence("ATGC").ContainsMotif(""));
-    assert(!Gene("", "ATGC").Validate());
-    assert(!Gene("Invalid", "ATGX").Validate());
+    ExpectRuleError([] { Gene invalid("", "ATGC"); });
+    ExpectRuleError([] { Gene invalid("Invalid", "ATGX"); });
 
     auto owner = std::make_shared<Gene>("Valid", "ATGC");
     GeneticConstruction construction("Test", owner);
@@ -27,14 +44,11 @@ int main()
         assert(construction.CheckConstruction());
     }
     assert(owner.use_count() == 1);
-    GeneticConstruction unnamed("", owner);
-    assert(!unnamed.CheckConstruction());
+    ExpectRuleError([&] { GeneticConstruction unnamed("", owner); });
     owner.reset();
-    assert(!construction.CheckConstruction());
+    ExpectRuleError([&] { (void)construction.CheckConstruction(); });
 
-    auto invalid = std::make_shared<Gene>("Invalid", "ATGX");
-    GeneticConstruction invalidConstruction("Test", invalid);
-    assert(!invalidConstruction.CheckConstruction());
+    ExpectRuleError([] { GeneticConstruction invalidConstruction("Test", {}); });
 
     auto unique = std::make_unique<Gene>("Unique", "ATGC");
     auto transferred = std::move(unique);

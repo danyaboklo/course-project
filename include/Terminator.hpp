@@ -24,7 +24,7 @@ public:
 
     Terminator& operator=(Terminator&& other) noexcept;
 
-    ~Terminator() override;
+    ~Terminator() noexcept override;
 
     [[nodiscard]] std::string GetComponentType() const override;
 

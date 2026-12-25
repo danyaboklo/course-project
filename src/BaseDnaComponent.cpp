@@ -1,4 +1,5 @@
 #include "BaseDnaComponent.hpp"
+#include "GeneticRuleError.hpp"
 
 #include "GeneticConstruction.hpp"
 
@@ -12,6 +13,11 @@ BaseDnaComponent::BaseDnaComponent(std::string name, std::string sequence)
     : m_name{ std::move(name) }
     , m_dnaSequence{ std::make_shared<DnaSequence>(sequence) }
 {
+    if (m_name.empty())
+    {
+        throw GeneticRuleError("Имя компонента не может быть пустым");
+    }
+
     ++m_createdCount;
     std::cout << "Создан базовый компонент ДНК: " << m_name << '\n';
 }
@@ -87,7 +93,7 @@ BaseDnaComponent& BaseDnaComponent::operator=(BaseDnaComponent&& other) noexcept
     return *this;
 }
 
-BaseDnaComponent::~BaseDnaComponent()
+BaseDnaComponent::~BaseDnaComponent() noexcept
 {
     if (IsMovedFrom())
     {
@@ -129,7 +135,7 @@ void BaseDnaComponent::UpdateDnaSequence(const std::string& sequence)
 {
     if (!m_dnaSequence)
     {
-        throw std::logic_error("Последовательность ДНК недоступна");
+        throw GeneticRuleError("Последовательность ДНК недоступна");
     }
 
     m_dnaSequence->SetSequence(sequence);

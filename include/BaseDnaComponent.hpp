@@ -50,7 +50,7 @@ protected:
     }
 
 public:
-    virtual ~BaseDnaComponent();
+    virtual ~BaseDnaComponent() noexcept;
 
     [[nodiscard]] std::string GetKind() const
     {

@@ -25,7 +25,7 @@ public:
 
     DnaSequence& operator=(DnaSequence&& other) noexcept = default;
 
-    ~DnaSequence();
+    ~DnaSequence() noexcept;
 
     [[nodiscard]] bool Validate() const;
 

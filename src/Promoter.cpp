@@ -1,4 +1,5 @@
 #include "Promoter.hpp"
+#include "GeneticRuleError.hpp"
 
 #include <iostream>
 #include <memory>
@@ -55,8 +56,7 @@ void Promoter::EnableTranscription()
 {
     if (!Validate())
     {
-        std::cout << "Ошибка: невозможно активировать транскрипцию\n";
-        return;
+        throw GeneticRuleError("Невозможно активировать транскрипцию");
     }
 
     m_transcriptionEnabled = true;
@@ -69,7 +69,7 @@ void Promoter::DisableTranscription()
     std::cout << "Транскрипция промотора " << GetName() << " деактивирована\n";
 }
 
-Promoter::~Promoter()
+Promoter::~Promoter() noexcept
 {
     if (IsMovedFrom())
     {
