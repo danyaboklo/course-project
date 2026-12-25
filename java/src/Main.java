@@ -1,6 +1,7 @@
 import java.io.IOException;
 import java.lang.ref.Reference;
 import java.lang.ref.WeakReference;
+import java.util.Arrays;
 
 public class Main {
     private static final Gene staticGene = new Gene("StaticGene", "ATGC");
@@ -122,6 +123,13 @@ public class Main {
         BaseDnaComponent[] items = { interfaceGene, interfacePromoter, interfaceTerminator };
         for (BaseDnaComponent item : items) {
             tryActivate(item);
+        }
+
+        System.out.println("\n=== Сортировка Comparable ===");
+        Gene[] orderedGenes = { new Gene("Zeta", "ATGC"), new Gene("Alpha", "ATGC") };
+        Arrays.sort(orderedGenes);
+        for (Gene item : orderedGenes) {
+            System.out.println(item.getName());
         }
 
         System.out.println("Демонстрация лабораторной работы № 5 завершена");

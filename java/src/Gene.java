@@ -1,6 +1,6 @@
 import java.util.Objects;
 
-public class Gene extends BaseDnaComponent implements Activatable {
+public class Gene extends BaseDnaComponent implements Activatable, Comparable<Gene> {
     private boolean expressionActive;
 
     public Gene() {
@@ -123,6 +123,19 @@ public class Gene extends BaseDnaComponent implements Activatable {
                 getDnaSequenceText(),
                 other.getDnaSequenceText()
             );
+    }
+
+    @Override
+    public int compareTo(Gene other) {
+        int byName = getName().compareTo(other.getName());
+        if (byName != 0) {
+            return byName;
+        }
+        int bySequence = getDnaSequenceText().compareTo(other.getDnaSequenceText());
+        if (bySequence != 0) {
+            return bySequence;
+        }
+        return getClass().getName().compareTo(other.getClass().getName());
     }
 
     @Override
