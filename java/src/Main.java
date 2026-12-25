@@ -138,7 +138,8 @@ public class Main {
         model.simulate();
 
         demonstrateStaticPolymorphism();
-        System.out.println("Демонстрация лабораторной работы № 6 завершена");
+        CollectionsDemo.demonstrate();
+        System.out.println("Демонстрация лабораторной работы № 7 завершена");
     }
 
     private static void demonstrateStaticPolymorphism() {
