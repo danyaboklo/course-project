@@ -1,7 +1,286 @@
+#include "BaseDnaComponent.hpp"
+#include "DnaSequence.hpp"
+#include "Gene.hpp"
+#include "GeneticConstruction.hpp"
+#include "Promoter.hpp"
+#include "Terminator.hpp"
+
 #include <iostream>
+#include <memory>
+#include <string>
+#include <utility>
 
 int main()
 {
-    std::cout << "Genetic Engineering Lab" << std::endl;
+    std::cout << "=== Статический объект ===\n";
+    static Gene staticGene("StaticGene", "ATGC");
+    staticGene.PrintInfo();
+
+    std::cout << "\n=== Композиция ===\n";
+    {
+        Gene gene("FluorescentProtein", "ATGC");
+        gene.PrintInfo();
+        gene.ActivateExpression();
+        gene.DeactivateExpression();
+    }
+
+    std::cout << "\n=== Агрегация и shared_ptr ===\n";
+    auto externalGene = std::make_shared<Gene>("Insulin", "ATGC");
+    std::cout << "Количество владельцев: " << externalGene.use_count() << '\n';
+    {
+        GeneticConstruction construction("Medical construction", externalGene);
+        std::cout << "Количество владельцев после передачи в конструкцию: "
+                  << externalGene.use_count() << '\n';
+        construction.PrintInfo();
+        construction.Simulate();
+        externalGene->SendTo(construction);
+
+        {
+            auto sharedGeneCopy = externalGene;
+            std::cout << "Количество владельцев после копирования: "
+                      << externalGene.use_count() << '\n';
+        }
+        std::cout << "Количество владельцев после уничтожения копии: "
+                  << externalGene.use_count() << '\n';
+    }
+
+    std::cout << "Ген всё ещё существует:\n";
+    externalGene->PrintInfo();
+    std::cout << "Сброс последнего владельца Insulin:\n";
+    externalGene.reset();
+
+    std::cout << "\n=== weak_ptr ===\n";
+    {
+        auto temporaryGene = std::make_shared<Gene>("TemporaryGene", "ATGC");
+        GeneticConstruction temporaryConstruction("Temporary construction", temporaryGene);
+
+        // PrintInfo и Simulate получают временного владельца через lock().
+        temporaryConstruction.PrintInfo();
+        temporaryConstruction.Simulate();
+        temporaryGene.reset();
+
+        // После уничтожения гена lock() больше не даёт доступа к объекту.
+        temporaryConstruction.PrintInfo();
+        temporaryConstruction.Simulate();
+    }
+
+    std::cout << "\n=== Проверка правила ===\n";
+    {
+        DnaSequence correct("ATGC");
+        std::cout << "Содержит TGC: " << (correct.ContainsMotif("TGC") ? "да" : "нет") << '\n';
+        DnaSequence incorrect("ATGX");
+        auto invalidGene = std::make_shared<Gene>("InvalidGene", "ATGX");
+        invalidGene->ActivateExpression();
+        GeneticConstruction invalidConstruction("Invalid construction", invalidGene);
+        invalidConstruction.Simulate();
+
+        GeneticConstruction emptyConstruction("Empty construction", {});
+        emptyConstruction.Simulate();
+    }
+
+    std::cout << "\n=== Уникальное владение ===\n";
+    {
+        auto dynamicGene = std::make_unique<Gene>("DynamicGene", "ATGC");
+        dynamicGene->PrintInfo();
+        {
+            auto transferredGene = std::move(dynamicGene);
+            if (!dynamicGene)
+            {
+                std::cout << "Исходный unique_ptr пуст после передачи владения\n";
+            }
+            transferredGene->PrintInfo();
+        }
+        std::cout << "Объект, переданный через move, уничтожен при выходе из блока\n";
+    }
+
+    std::cout << "\n=== Массив объектов ===\n";
+    Gene genes[2] =
+    {
+        { "Gene1", "ATGC" },
+        { "Gene2", "ATGC" }
+    };
+    genes[0].PrintInfo();
+    genes[1].PrintInfo();
+
+    std::cout << "\n=== Динамический массив объектов ===\n";
+    {
+        auto dynamicArray = std::make_unique<Gene[]>(2);
+        dynamicArray[0].PrintInfo();
+        dynamicArray[1].PrintInfo();
+    }
+
+    std::cout << "\n=== Массив динамических объектов ===\n";
+    {
+        // Внешний умный указатель владеет массивом, каждый элемент — своим геном.
+        auto dynamicGenes = std::make_unique<std::unique_ptr<Gene>[]>(2);
+        dynamicGenes[0] = std::make_unique<Gene>("GeneA", "ATGC");
+        dynamicGenes[1] = std::make_unique<Gene>("GeneB", "ATGC");
+        dynamicGenes[0]->PrintInfo();
+        dynamicGenes[1]->PrintInfo();
+    }
+
+    std::cout << "\n=== Абстрактный базовый класс и полиморфизм ===\n";
+    std::unique_ptr<BaseDnaComponent> components[] = {
+        std::make_unique<Gene>("InsulinGene", "ATGC"),
+        std::make_unique<Promoter>("MainPromoter", "TATA"),
+        std::make_unique<Terminator>("MainTerminator", "TAG")
+    };
+
+    for (const std::unique_ptr<BaseDnaComponent>& component : components)
+    {
+        std::cout << "Тип компонента: " << component->GetComponentType() << '\n';
+        component->PrintInfo();
+    }
+
+    std::cout << "\n=== Специфические методы наследников ===\n";
+    Gene insulinGene("ExpressionGene", "ATGC");
+    Promoter promoter("ExpressionPromoter", "TATA");
+    Terminator terminator("ExpressionTerminator", "TAG");
+    insulinGene.ActivateExpression();
+    promoter.EnableTranscription();
+    terminator.TerminateTranscription();
+    insulinGene.PrintInfo();
+    promoter.PrintInfo();
+    terminator.PrintInfo();
+
+    std::cout << "\n=== Конструкторы: по умолчанию, копирования и перемещения ===\n";
+    Gene defaultGene;
+    Gene parameterizedGene("ParameterizedGene", "ATGC");
+    Gene copiedGene(parameterizedGene);
+    Gene movedGene(std::move(copiedGene));
+    movedGene.PrintInfo();
+
+    std::cout << "\n=== Поверхностное и глубокое копирование ===\n";
+    Gene originalGene("CopyGene", "ATGC");
+    Gene shallowCopy(originalGene, CopyMode::eShallow);
+    Gene deepCopy(originalGene);
+
+    shallowCopy.UpdateDnaSequence("GGGG");
+    std::cout << "После изменения поверхностной копии:\n";
+    std::cout << "Оригинал: " << originalGene.GetDnaSequenceText() << '\n';
+    std::cout << "Поверхностная копия: " << shallowCopy.GetDnaSequenceText() << '\n';
+    std::cout << "Глубокая копия: " << deepCopy.GetDnaSequenceText() << '\n';
+
+    deepCopy.UpdateDnaSequence("CCCC");
+    std::cout << "После изменения глубокой копии:\n";
+    std::cout << "Оригинал: " << originalGene.GetDnaSequenceText() << '\n';
+    std::cout << "Глубокая копия: " << deepCopy.GetDnaSequenceText() << '\n';
+
+    std::cout << "\n=== Клонирование через указатель на базовый класс ===\n";
+    std::unique_ptr<BaseDnaComponent> originalComponent =
+        std::make_unique<Promoter>("ClonePromoter", "TATA");
+    std::unique_ptr<BaseDnaComponent> clonedComponent = originalComponent->Clone();
+    clonedComponent->UpdateDnaSequence("GGGG");
+    std::cout << "Исходный объект:\n";
+    originalComponent->PrintInfo();
+    std::cout << "Клон:\n";
+    clonedComponent->PrintInfo();
+
+    std::cout << "\n=== Виртуальный деструктор ===\n";
+    {
+        std::unique_ptr<BaseDnaComponent> polymorphicObject =
+            std::make_unique<Terminator>("TemporaryTerminator", "TAG");
+        polymorphicObject.reset();
+    }
+
+    std::cout << "\n=== Обработка строк std::string ===\n";
+    const std::string label =
+        "Компонент: " + originalGene.GetName() + " / " +
+        originalGene.GetDnaSequenceText();
+    std::cout << "Конкатенация: " << label << '\n';
+
+    const std::size_t position = label.find("CopyGene");
+    if (position != std::string::npos)
+    {
+        const std::string fragment = label.substr(position, originalGene.GetName().size());
+        std::cout << "Найденная подстрока: " << fragment << '\n';
+    }
+
+    std::cout << "Сравнение строк: "
+              << (originalGene.GetName() == std::string("CopyGene")
+                      ? "названия совпадают"
+                      : "названия различаются")
+              << '\n';
+
+    std::cout << "\n=== Перемещение промотора и терминатора ===\n";
+
+    Promoter sourcePromoter("SourcePromoter", "TATA");
+    sourcePromoter.EnableTranscription();
+
+    Promoter movedPromoter(std::move(sourcePromoter));
+    movedPromoter.PrintInfo();
+
+    std::cout << "Исходный промотор прошёл проверку: "
+            << (sourcePromoter.Validate() ? "да" : "нет") << '\n';
+
+    Terminator sourceTerminator("SourceTerminator", "TAG");
+    sourceTerminator.TerminateTranscription();
+
+    Terminator movedTerminator(std::move(sourceTerminator));
+    movedTerminator.PrintInfo();
+
+    std::cout << "Исходный терминатор прошёл проверку: "
+            << (sourceTerminator.Validate() ? "да" : "нет") << '\n';
+
+    std::cout << "\n=== Перемещающее присваивание промотора и терминатора ===\n";
+
+    Promoter promoterSource("PromoterMoveSource", "TATA");
+    Promoter promoterTarget("PromoterMoveTarget", "ATGC");
+
+    promoterSource.EnableTranscription();
+    promoterTarget = std::move(promoterSource);
+
+    std::cout << "Промотор после перемещения:\n";
+    promoterTarget.PrintInfo();
+
+    std::cout << "Исходный промотор прошёл проверку: "
+            << (promoterSource.Validate() ? "да" : "нет") << '\n';
+
+    Terminator terminatorSource("TerminatorMoveSource", "TAG");
+    Terminator terminatorTarget("TerminatorMoveTarget", "TGA");
+
+    terminatorSource.TerminateTranscription();
+    terminatorTarget = std::move(terminatorSource);
+
+    std::cout << "Терминатор после перемещения:\n";
+    terminatorTarget.PrintInfo();
+
+    std::cout << "Исходный терминатор прошёл проверку: "
+            << (terminatorSource.Validate() ? "да" : "нет") << '\n';
+
+    std::cout << "\n=== Использование this и операторов присваивания ===\n";
+    originalGene = originalGene; // проверка самоприсваивания
+
+    Gene firstGene("FirstGene", "AAAA");
+    Gene secondGene("SecondGene", "GGGG");
+    Gene thirdGene("ThirdGene", "CCCC");
+    firstGene = secondGene = thirdGene; // демонстрация возврата *this
+    firstGene.UpdateDnaSequence("ATGC");
+    std::cout << "После изменения firstGene второй ген: " << secondGene.GetDnaSequenceText() << '\n';
+    firstGene.PrintInfo();
+    std::cout << "\n=== Перемещающее присваивание ===\n";
+
+    Gene moveSource("MoveSource", "ATGC");
+    Gene moveTarget("MoveTarget", "GGGG");
+
+    moveSource.ActivateExpression();
+
+    moveTarget = std::move(moveSource);
+
+    std::cout << "Целевой объект после перемещения:\n";
+    moveTarget.PrintInfo();
+
+    std::cout << "Исходный объект после перемещения прошёл проверку: "
+            << (moveSource.Validate() ? "да" : "нет")
+            << '\n';
+
+    std::cout << "Экспрессия исходного объекта: "
+            << (moveSource.IsExpressionActive() ? "активна" : "неактивна")
+            << '\n';
+
+    std::cout << "\nВсего создано компонентов ДНК: "
+              << BaseDnaComponent::GetCreatedCount() << '\n';
+    std::cout << "Демонстрация лабораторной работы № 4 завершена\n";
+
     return 0;
 }
