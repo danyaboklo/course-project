@@ -18,10 +18,7 @@ public final class Terminator extends BaseDnaComponent {
 
     public void terminateTranscription() {
         if (!validate()) {
-            System.out.println(
-                "Ошибка: невозможно завершить транскрипцию"
-            );
-            return;
+            throw new GeneticRuleException("Невозможно завершить транскрипцию");
         }
 
         transcriptionTerminated = true;

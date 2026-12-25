@@ -26,12 +26,16 @@ public class Main {
         System.out.println("\n=== Проверка правила ===");
         DnaSequence correct = new DnaSequence("ATGC");
         System.out.println("Содержит TGC: " + (correct.containsMotif("TGC") ? "да" : "нет"));
-        Gene invalidGene = new Gene("InvalidGene", "ATGX");
-        invalidGene.activateExpression();
-        GeneticConstruction invalidConstruction = new GeneticConstruction("Invalid construction", invalidGene);
-        invalidConstruction.simulate();
-        GeneticConstruction emptyConstruction = new GeneticConstruction("Empty construction", null);
-        emptyConstruction.simulate();
+        runRuleAction("Корректная последовательность", () -> correct.setSequence("GGGG"));
+        runRuleAction("Некорректная последовательность", () -> {
+            new DnaSequence("ATGX");
+        });
+        runRuleAction("Пустое имя гена", () -> {
+            new Gene("", "ATGC");
+        });
+        runRuleAction("Конструкция без гена", () -> {
+            new GeneticConstruction("Empty construction", null).simulate();
+        });
 
         System.out.println("\n=== Ссылки и копирование ===");
         Gene firstGene = new Gene("ReferenceGene", "ATGC");
@@ -140,6 +144,22 @@ public class Main {
         model.simulate();
 
         System.out.println("Демонстрация лабораторной работы № 5 завершена");
+    }
+
+    private static void runRuleAction(String title, Runnable action) {
+        System.out.println(title);
+        try {
+            action.run();
+            System.out.println("Действие выполнено");
+        } catch (InvalidSequenceException error) {
+            System.out.println("Отклонена последовательность: " + error.getMessage());
+        } catch (InvalidConstructionException error) {
+            System.out.println("Моделирование отменено: " + error.getMessage());
+        } catch (GeneticRuleException error) {
+            System.out.println("Нарушено правило: " + error.getMessage());
+        } finally {
+            System.out.println("Попытка завершена: " + title);
+        }
     }
 
     private static void activateAndReport(Activatable component) {

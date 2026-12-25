@@ -11,11 +11,7 @@ public class Gene extends BaseDnaComponent implements Activatable, Comparable<Ge
         super(name, sequence);
         this.expressionActive = false;
 
-        if (name == null || name.isEmpty() || !DnaSequence.isValidSequence(sequence)) {
-            System.out.println("Ошибка: некорректный ген");
-        } else {
-            System.out.println("Создан ген: " + name);
-        }
+        System.out.println("Создан ген: " + name);
     }
 
     // Глубокое копирование по умолчанию
@@ -60,10 +56,7 @@ public class Gene extends BaseDnaComponent implements Activatable, Comparable<Ge
 
     public void activateExpression() {
         if (!validate()) {
-            System.out.println(
-                "Ошибка: экспрессия некорректного гена невозможна"
-            );
-            return;
+            throw new GeneticRuleException("Экспрессия некорректного гена невозможна");
         }
 
         expressionActive = true;
@@ -84,9 +77,7 @@ public class Gene extends BaseDnaComponent implements Activatable, Comparable<Ge
     // Демонстрация this и возврата текущего объекта
     public Gene setExpressionActive(boolean active) {
         if (active && !validate()) {
-            throw new IllegalStateException(
-                "Нельзя активировать некорректный ген"
-            );
+            throw new GeneticRuleException("Нельзя активировать некорректный ген");
         }
 
         this.expressionActive = active;

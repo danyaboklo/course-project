@@ -10,25 +10,31 @@ public class Lab3JavaTest {
         }
     }
 
+    private static void expectRuleError(Runnable action) {
+        try {
+            action.run();
+            throw new AssertionError("Нарушение правила не отклонено");
+        } catch (GeneticRuleException expected) {
+            check(!expected.getMessage().isEmpty());
+        }
+    }
+
     public static void main(String[] args) throws IOException {
         check(new DnaSequence("ATGC").validate());
-        check(!new DnaSequence("").validate());
-        check(!new DnaSequence("ATGX").validate());
+        expectRuleError(() -> new DnaSequence(""));
+        expectRuleError(() -> new DnaSequence("ATGX"));
         check(new DnaSequence("ATGC").containsMotif("TGC"));
         check(!new DnaSequence("ATGC").containsMotif(""));
-        check(!new Gene("", "ATGC").validate());
+        expectRuleError(() -> new Gene("", "ATGC"));
 
         Gene gene = new Gene("Valid", "ATGC");
         Gene alias = gene;
         alias.activateExpression();
         check(gene == alias && gene.toString().contains("Экспрессия: активна"));
         check(new GeneticConstruction("Test", gene).checkConstruction());
-        check(!new GeneticConstruction("", gene).checkConstruction());
-        check(!new GeneticConstruction("Test", null).checkConstruction());
-        Gene invalidGene = new Gene("Invalid", "ATGX");
-        check(!new GeneticConstruction("Test", invalidGene).checkConstruction());
-        invalidGene.activateExpression();
-        check(invalidGene.toString().contains("Экспрессия: неактивна"));
+        expectRuleError(() -> new GeneticConstruction("", gene));
+        expectRuleError(() -> new GeneticConstruction("Test", null));
+        expectRuleError(() -> new Gene("Invalid", "ATGX"));
 
         IssueLog journal = new IssueLog("Проверка");
         try (journal) {
@@ -39,7 +45,7 @@ public class Lab3JavaTest {
             journal.write("Недопустимая запись");
             throw new AssertionError("Запись в закрытый журнал разрешена");
         } catch (IllegalStateException expected) {
-            // Закрытый ресурс больше не принимает запись.
+            check(!expected.getMessage().isEmpty());
         }
 
         System.out.println("Java: все проверки пройдены");

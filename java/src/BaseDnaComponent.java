@@ -5,6 +5,9 @@ public abstract class BaseDnaComponent {
     private static int createdCount = 0;
 
     protected BaseDnaComponent(String name, String sequence) {
+        if (name == null || name.isEmpty()) {
+            throw new GeneticRuleException("Имя компонента не может быть пустым");
+        }
         this.name = name;
         this.dnaSequence = new DnaSequence(sequence);
 

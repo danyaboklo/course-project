@@ -2,23 +2,11 @@ public class DnaSequence {
     private String sequence;
 
     public DnaSequence(String sequence) {
-        if (sequence == null) {
-            throw new IllegalArgumentException(
-                "Последовательность ДНК не может быть null"
-            );
-        }
-
-        this.sequence = sequence;
-
         if (!isValidSequence(sequence)) {
-            System.out.println(
-                "Ошибка: некорректная последовательность ДНК"
-            );
-        } else {
-            System.out.println(
-                "Создана последовательность ДНК"
-            );
+            throw new InvalidSequenceException("Некорректная последовательность ДНК");
         }
+        this.sequence = sequence;
+        System.out.println("Создана последовательность ДНК");
     }
 
     // Конструктор копирования
@@ -43,9 +31,7 @@ public class DnaSequence {
     // Контролируемое изменение последовательности
     public void setSequence(String sequence) {
         if (!isValidSequence(sequence)) {
-            throw new IllegalArgumentException(
-                "Некорректная последовательность ДНК"
-            );
+            throw new InvalidSequenceException("Некорректная последовательность ДНК");
         }
 
         this.sequence = sequence;

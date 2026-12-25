@@ -12,71 +12,41 @@ public class GeneticConstruction {
         this.gene = gene;
         setSimulationMode(mode);
 
-        if (name == null || name.isEmpty()) {
-            System.out.println(
-                "Ошибка: имя конструкции не может быть пустым"
-            );
-        }
-
-        if (gene == null) {
-            System.out.println(
-                "Ошибка: конструкция не содержит ген"
-            );
-        }
-
-        System.out.println(
-            "Создана генетическая конструкция: " + name
-        );
+        requireValidGene();
+        System.out.println("Создана генетическая конструкция: " + name);
     }
 
     public final void setSimulationMode(SimulationMode mode) {
         if (mode == null) {
-            throw new IllegalArgumentException("Режим симуляции не задан");
+            throw new InvalidConstructionException("Режим симуляции не задан");
         }
         this.mode = mode;
     }
 
-    public boolean checkConstruction() {
+    private Gene requireValidGene() {
         if (name == null || name.isEmpty()) {
-            System.out.println(
-                "Ошибка: имя конструкции не задано"
-            );
-            return false;
+            throw new InvalidConstructionException("Имя конструкции не задано");
         }
-
         if (gene == null) {
-            System.out.println(
-                "Ошибка: конструкция не содержит ген"
-            );
-            return false;
+            throw new InvalidConstructionException("Конструкция не содержит доступный ген");
         }
-
         if (!gene.validate()) {
-            System.out.println(
-                "Ошибка: ген не прошёл проверку"
-            );
-            return false;
+            throw new InvalidConstructionException("Ген не прошёл проверку");
         }
+        return gene;
+    }
 
-        System.out.println(
-            "Проверка конструкции пройдена"
-        );
-
+    public boolean checkConstruction() {
+        requireValidGene();
+        System.out.println("Проверка конструкции пройдена");
         return true;
     }
 
     public void simulate() {
-        if (!checkConstruction()) {
-            System.out.println(
-                "Моделирование конструкции не выполнено"
-            );
-            return;
-        }
-
-        System.out.println(mode.render(gene));
-        System.out.println(
-            "Моделирование конструкции " + name + " выполнено"
-        );
+        Gene validGene = requireValidGene();
+        System.out.println("Проверка конструкции пройдена");
+        System.out.println(mode.render(validGene));
+        System.out.println("Моделирование конструкции " + name + " выполнено");
     }
 
     public void printInfo() {

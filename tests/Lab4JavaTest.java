@@ -33,7 +33,7 @@ public class Lab4JavaTest {
         try {
             original.updateDnaSequence("ATGX");
             throw new AssertionError("Некорректная последовательность принята");
-        } catch (IllegalArgumentException expected) {
+        } catch (InvalidSequenceException expected) {
             check(original.getDnaSequenceText().equals("GGGG"));
         }
 
@@ -50,7 +50,12 @@ public class Lab4JavaTest {
         check(gene.isExpressionActive());
         check(promoter.describe().contains("Транскрипция: активна"));
         check(terminator.describe().contains("Завершение транскрипции: выполнено"));
-        check(!new GeneticConstruction("Invalid", new Gene("Invalid", "ATGX")).checkConstruction());
+        try {
+            new Gene("Invalid", "ATGX");
+            throw new AssertionError("Некорректный ген принят");
+        } catch (InvalidSequenceException expected) {
+            check(!expected.getMessage().isEmpty());
+        }
 
         GeneticConstruction construction = new GeneticConstruction("Test", gene);
         gene = null;

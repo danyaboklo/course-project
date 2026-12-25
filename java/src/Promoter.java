@@ -33,10 +33,7 @@ public class Promoter extends BaseDnaComponent implements Activatable {
 
     public void enableTranscription() {
         if (!validate()) {
-            System.out.println(
-                "Ошибка: невозможно активировать транскрипцию"
-            );
-            return;
+            throw new GeneticRuleException("Невозможно активировать транскрипцию");
         }
 
         transcriptionEnabled = true;
