@@ -183,5 +183,104 @@ int main()
         polymorphicObject.reset();
     }
 
+    std::cout << "\n=== Обработка строк std::string ===\n";
+    const std::string label =
+        "Компонент: " + originalGene.GetName() + " / " +
+        originalGene.GetDnaSequenceText();
+    std::cout << "Конкатенация: " << label << '\n';
+
+    const std::size_t position = label.find("CopyGene");
+    if (position != std::string::npos)
+    {
+        const std::string fragment = label.substr(position, originalGene.GetName().size());
+        std::cout << "Найденная подстрока: " << fragment << '\n';
+    }
+
+    std::cout << "Сравнение строк: "
+              << (originalGene.GetName() == std::string("CopyGene")
+                      ? "названия совпадают"
+                      : "названия различаются")
+              << '\n';
+
+    std::cout << "\n=== Перемещение промотора и терминатора ===\n";
+
+    Promoter sourcePromoter("SourcePromoter", "TATA");
+    sourcePromoter.EnableTranscription();
+
+    Promoter movedPromoter(std::move(sourcePromoter));
+    movedPromoter.PrintInfo();
+
+    std::cout << "Исходный промотор прошёл проверку: "
+            << (sourcePromoter.Validate() ? "да" : "нет") << '\n';
+
+    Terminator sourceTerminator("SourceTerminator", "TAG");
+    sourceTerminator.TerminateTranscription();
+
+    Terminator movedTerminator(std::move(sourceTerminator));
+    movedTerminator.PrintInfo();
+
+    std::cout << "Исходный терминатор прошёл проверку: "
+            << (sourceTerminator.Validate() ? "да" : "нет") << '\n';
+
+    std::cout << "\n=== Перемещающее присваивание промотора и терминатора ===\n";
+
+    Promoter promoterSource("PromoterMoveSource", "TATA");
+    Promoter promoterTarget("PromoterMoveTarget", "ATGC");
+
+    promoterSource.EnableTranscription();
+    promoterTarget = std::move(promoterSource);
+
+    std::cout << "Промотор после перемещения:\n";
+    promoterTarget.PrintInfo();
+
+    std::cout << "Исходный промотор прошёл проверку: "
+            << (promoterSource.Validate() ? "да" : "нет") << '\n';
+
+    Terminator terminatorSource("TerminatorMoveSource", "TAG");
+    Terminator terminatorTarget("TerminatorMoveTarget", "TGA");
+
+    terminatorSource.TerminateTranscription();
+    terminatorTarget = std::move(terminatorSource);
+
+    std::cout << "Терминатор после перемещения:\n";
+    terminatorTarget.PrintInfo();
+
+    std::cout << "Исходный терминатор прошёл проверку: "
+            << (terminatorSource.Validate() ? "да" : "нет") << '\n';
+
+    std::cout << "\n=== Использование this и операторов присваивания ===\n";
+    originalGene = originalGene; // проверка самоприсваивания
+
+    Gene firstGene("FirstGene", "AAAA");
+    Gene secondGene("SecondGene", "GGGG");
+    Gene thirdGene("ThirdGene", "CCCC");
+    firstGene = secondGene = thirdGene; // демонстрация возврата *this
+    firstGene.UpdateDnaSequence("ATGC");
+    std::cout << "После изменения firstGene второй ген: " << secondGene.GetDnaSequenceText() << '\n';
+    firstGene.PrintInfo();
+    std::cout << "\n=== Перемещающее присваивание ===\n";
+
+    Gene moveSource("MoveSource", "ATGC");
+    Gene moveTarget("MoveTarget", "GGGG");
+
+    moveSource.ActivateExpression();
+
+    moveTarget = std::move(moveSource);
+
+    std::cout << "Целевой объект после перемещения:\n";
+    moveTarget.PrintInfo();
+
+    std::cout << "Исходный объект после перемещения прошёл проверку: "
+            << (moveSource.Validate() ? "да" : "нет")
+            << '\n';
+
+    std::cout << "Экспрессия исходного объекта: "
+            << (moveSource.IsExpressionActive() ? "активна" : "неактивна")
+            << '\n';
+
+    std::cout << "\nВсего создано компонентов ДНК: "
+              << BaseDnaComponent::GetCreatedCount() << '\n';
+    std::cout << "Демонстрация лабораторной работы № 4 завершена\n";
+
     return 0;
 }
