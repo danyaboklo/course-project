@@ -83,6 +83,33 @@ public class Main {
         for (BaseDnaComponent component : components) {
             component.printInfo();
         }
+
+        System.out.println("\n=== Поверхностное и глубокое копирование ===");
+        Gene originalGene = new Gene("CopyGene", "ATGC");
+        originalGene.activateExpression();
+        Gene shallowCopy = new Gene(originalGene, false);
+        Gene deepCopy = new Gene(originalGene);
+        shallowCopy.updateDnaSequence("GGGG");
+        System.out.println("После изменения поверхностной копии:");
+        System.out.println("Оригинал: " + originalGene.getDnaSequenceText());
+        System.out.println("Поверхностная копия: " + shallowCopy.getDnaSequenceText());
+        System.out.println("Глубокая копия: " + deepCopy.getDnaSequenceText());
+        deepCopy.updateDnaSequence("CCCC");
+        System.out.println("После изменения глубокой копии:");
+        System.out.println("Оригинал: " + originalGene.getDnaSequenceText());
+        System.out.println("Глубокая копия: " + deepCopy.getDnaSequenceText());
+
+        System.out.println("\n=== Сравнение объектов ===");
+        Gene comparisonGene = new Gene("CopyGene", "GGGG");
+        System.out.println("Оригинал и отдельный объект равны: " + originalGene.equals(comparisonGene));
+        System.out.println("Хеш-коды совпадают: " + (originalGene.hashCode() == comparisonGene.hashCode()));
+        System.out.println("Оригинал и копия — один объект: " + (originalGene == shallowCopy));
+
+        System.out.println("\n=== Использование this ===");
+        Gene chainedGene = new Gene().setExpressionActive(true);
+        chainedGene.printInfo();
+        System.out.println("Всего создано компонентов ДНК: " + BaseDnaComponent.getCreatedCount());
+        System.out.println("Демонстрация лабораторной работы № 4 завершена");
     }
 
     private static void demonstrateGarbageCollection() throws InterruptedException {
