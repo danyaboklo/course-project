@@ -4,22 +4,21 @@
 
 **Автор:** Бокло Д.А., ПИ-53.
 
-## Классы и ручное управление памятью (ЛР2)
+## Управление памятью (ЛР3)
 
-| Класс | Назначение |
-| --- | --- |
-| `DnaSequence` | Хранение и проверка строки ДНК, поиск фрагмента |
-| `Gene` | Содержит последовательность, управляет состоянием экспрессии |
-| `GeneticConstruction` | Использует внешний ген, проверяет конструкцию и запускает условную имитацию |
+Одна объектная модель, две реализации:
 
-`Gene` владеет последовательностью (композиция). `GeneticConstruction` хранит невладеющий указатель на ген (агрегация). В `main.cpp` показаны создание объектов, проверка ошибок, ссылки, указатели и два вида динамических массивов. Память освобождается через `delete` и `delete[]`.
+- `lab-03-cpp` — `unique_ptr`, `shared_ptr`, `weak_ptr`, RAII и передача владения.
+- `lab-03-java` — ссылки на объекты, сборщик мусора, `AutoCloseable` и `try-with-resources`.
+
+В C++ конструкция наблюдает внешний ген через `weak_ptr`. В Java она хранит обычную ссылку, а GC не гарантирует немедленное освобождение объекта. Правила проверки и сценарии из ЛР2 сохранены.
 
 ## C++
 
 C++17, GCC / Clang / MSVC. Сборка через CMake (3.15+):
 
 ```bash
-git switch lab-02
+git switch lab-03-cpp
 cmake -S . -B build
 cmake --build build --config Debug
 ```
@@ -30,8 +29,36 @@ cmake --build build --config Debug
 
 ```bash
 mkdir -p build
-g++ -std=c++17 -Wall -Wextra -Wpedantic -Werror -Iinclude main.cpp src/*.cpp -o build/lab2
-./build/lab2
+g++ -std=c++17 -Wall -Wextra -Wpedantic -Werror -Iinclude main.cpp src/*.cpp -o build/lab3
+./build/lab3
 ```
 
-Заголовки классов — `include/`, реализации — `src/`, демонстрация — `main.cpp`.
+Тесты C++:
+
+```bash
+g++ -std=c++17 -Wall -Wextra -Wpedantic -Werror -Iinclude tests/lab3_cpp.cpp src/*.cpp -o build/lab3_cpp_test
+./build/lab3_cpp_test
+```
+
+## Java
+
+JDK 21. Из корня репозитория:
+
+```bash
+git switch lab-03-java
+javac -encoding UTF-8 -Xlint:all -Werror -d out java/src/*.java
+java -cp out Main
+```
+
+Тесты:
+
+```bash
+javac -encoding UTF-8 -Xlint:all -Werror -d out java/src/*.java tests/Lab3JavaTest.java
+java -cp out Lab3JavaTest
+```
+
+Журнал моделирования сохраняется в `out/simulation.log`. Результаты сборки и журнал не входят в Git.
+
+## Файлы
+
+`include/`, `src/`, `main.cpp` — C++; `java/src/` — Java; `tests/` — проверки.
