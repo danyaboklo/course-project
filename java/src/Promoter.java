@@ -7,7 +7,7 @@ public class Promoter extends BaseDnaComponent {
         this.transcriptionEnabled = false;
 
         System.out.println(
-            "Создан промотор: " + getName()
+            "Создан промотор: " + name
         );
     }
 

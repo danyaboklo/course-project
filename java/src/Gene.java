@@ -11,10 +11,10 @@ public class Gene extends BaseDnaComponent {
         super(name, sequence);
         this.expressionActive = false;
 
-        if (!validate()) {
+        if (name == null || name.isEmpty() || !DnaSequence.isValidSequence(sequence)) {
             System.out.println("Ошибка: некорректный ген");
         } else {
-            System.out.println("Создан ген: " + getName());
+            System.out.println("Создан ген: " + name);
         }
     }
 
@@ -30,7 +30,7 @@ public class Gene extends BaseDnaComponent {
         this.expressionActive = source.expressionActive;
 
         System.out.println(
-            "Создана копия гена: " + getName()
+            "Создана копия гена: " + source.getName()
         );
     }
 
@@ -109,9 +109,9 @@ public class Gene extends BaseDnaComponent {
     @Override
     public int hashCode() {
         return Objects.hash(
-        getClass(),
-        getName(),
-        getDnaSequenceText()
+            getClass(),
+            getName(),
+            getDnaSequenceText()
         );
     }
 }

@@ -55,7 +55,7 @@ public class DnaSequence {
         return isValidSequence(sequence);
     }
 
-    private static boolean isValidSequence(String sequence) {
+    static boolean isValidSequence(String sequence) {
         if (sequence == null || sequence.isEmpty()) {
             return false;
         }

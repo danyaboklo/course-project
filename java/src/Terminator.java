@@ -7,7 +7,7 @@ public final class Terminator extends BaseDnaComponent {
         this.transcriptionTerminated = false;
 
         System.out.println(
-            "Создан терминатор: " + getName()
+            "Создан терминатор: " + name
         );
     }
 
