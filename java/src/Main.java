@@ -109,7 +109,36 @@ public class Main {
         Gene chainedGene = new Gene().setExpressionActive(true);
         chainedGene.printInfo();
         System.out.println("Всего создано компонентов ДНК: " + BaseDnaComponent.getCreatedCount());
-        System.out.println("Демонстрация лабораторной работы № 4 завершена");
+        System.out.println("\n=== Интерфейс и связывание ===");
+        Gene interfaceGene = new Gene("InterfaceGene", "ATGC");
+        Promoter interfacePromoter = new Promoter("InterfacePromoter", "TATA");
+        Terminator interfaceTerminator = new Terminator("InterfaceTerminator", "TAG");
+        BaseDnaComponent base = interfaceGene;
+
+        System.out.println("Раннее связывание (база): " + BaseDnaComponent.getKind());
+        System.out.println("Раннее связывание (наследник): " + Gene.getKind());
+        System.out.println("Позднее связывание: " + base.getComponentType());
+
+        BaseDnaComponent[] items = { interfaceGene, interfacePromoter, interfaceTerminator };
+        for (BaseDnaComponent item : items) {
+            tryActivate(item);
+        }
+
+        System.out.println("Демонстрация лабораторной работы № 5 завершена");
+    }
+
+    private static void activateAndReport(Activatable component) {
+        component.activate();
+        System.out.println("Активен через интерфейс: " + (component.isActive() ? "да" : "нет"));
+        component.deactivate();
+    }
+
+    private static void tryActivate(BaseDnaComponent component) {
+        if (component instanceof Activatable activatable) {
+            activateAndReport(activatable);
+        } else {
+            System.out.println(component.getName() + ": активация не предусмотрена");
+        }
     }
 
     private static void demonstrateGarbageCollection() throws InterruptedException {

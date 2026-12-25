@@ -34,6 +34,10 @@ public class Gene extends BaseDnaComponent implements Activatable {
         );
     }
 
+    public static String getKind() {
+        return "Ген";
+    }
+
     @Override
     public String getComponentType() {
         return "Ген";

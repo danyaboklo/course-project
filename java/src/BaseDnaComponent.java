@@ -41,6 +41,10 @@ public abstract class BaseDnaComponent {
                 "Поверхностно скопирован компонент ДНК: ") + name);
     }
 
+    public static String getKind() {
+        return "Компонент ДНК";
+    }
+
     public abstract String getComponentType();
 
     public final boolean validate() {
