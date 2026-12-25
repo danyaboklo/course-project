@@ -1,28 +1,42 @@
-public class Gene {
-    private final String name;
-    private final DnaSequence dnaSequence;
+import java.util.Objects;
+
+public class Gene extends BaseDnaComponent {
     private boolean expressionActive;
 
+    public Gene() {
+        this("ArrayGene", "ATGC");
+    }
+
     public Gene(String name, String sequence) {
-        this.name = name;
-        this.dnaSequence = new DnaSequence(sequence);
+        super(name, sequence);
         this.expressionActive = false;
 
-        if (!isValidGene()) {
+        if (!validate()) {
             System.out.println("Ошибка: некорректный ген");
         } else {
-            System.out.println("Создан ген: " + name);
+            System.out.println("Создан ген: " + getName());
         }
     }
 
-    public boolean validate() {
-        return isValidGene();
+    // Глубокое копирование по умолчанию
+    public Gene(Gene source) {
+        this(source, true);
     }
 
-    private boolean isValidGene() {
-        return name != null &&
-               !name.isEmpty() &&
-               dnaSequence.validate();
+    // Копирование с выбором типа
+    public Gene(Gene source, boolean deepCopy) {
+        super(source, deepCopy);
+
+        this.expressionActive = source.expressionActive;
+
+        System.out.println(
+            "Создана копия гена: " + getName()
+        );
+    }
+
+    @Override
+    public String getComponentType() {
+        return "Ген";
     }
 
     public void activateExpression() {
@@ -36,7 +50,7 @@ public class Gene {
         expressionActive = true;
 
         System.out.println(
-            "Экспрессия гена " + name + " активирована"
+            "Экспрессия гена " + getName() + " активирована"
         );
     }
 
@@ -44,20 +58,60 @@ public class Gene {
         expressionActive = false;
 
         System.out.println(
-            "Экспрессия гена " + name + " деактивирована"
+            "Экспрессия гена " + getName() + " деактивирована"
         );
     }
 
-    public void printInfo() {
-        System.out.println(toString());
+    // Демонстрация this и возврата текущего объекта
+    public Gene setExpressionActive(boolean active) {
+        if (active && !validate()) {
+            throw new IllegalStateException(
+                "Нельзя активировать некорректный ген"
+            );
+        }
+
+        this.expressionActive = active;
+
+        return this;
+    }
+
+    public boolean isExpressionActive() {
+        return expressionActive;
     }
 
     @Override
-    public String toString() {
-        return "Ген: " + name + "\n" +
-               "Экспрессия: " +
-               (expressionActive ? "активна" : "неактивна") +
-               "\n" +
-               dnaSequence.toString();
+    public String describe() {
+        return super.describe() + "\n" +
+            "Экспрессия: " +
+            (expressionActive ? "активна" : "неактивна");
+    }
+
+    // Структурное сравнение генов по имени и последовательности ДНК.
+    @Override
+    public boolean equals(Object object) {
+        if (this == object) {
+            return true;
+        }
+
+        if (object == null || getClass() != object.getClass()) {
+            return false;
+        }
+
+        Gene other = (Gene) object;
+
+        return Objects.equals(getName(), other.getName()) &&
+            Objects.equals(
+                getDnaSequenceText(),
+                other.getDnaSequenceText()
+            );
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(
+        getClass(),
+        getName(),
+        getDnaSequenceText()
+        );
     }
 }
