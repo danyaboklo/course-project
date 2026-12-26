@@ -2,8 +2,12 @@
 
 #include <algorithm>
 #include <fstream>
+#include <initializer_list>
+#include <iterator>
 #include <set>
 #include <sstream>
+#include <system_error>
+#include <utility>
 #ifdef _WIN32
 #define WIN32_LEAN_AND_MEAN
 #define NOMINMAX

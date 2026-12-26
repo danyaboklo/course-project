@@ -1,7 +1,9 @@
 #include "Model.hpp"
 
 #include <algorithm>
+#include <iterator>
 #include <numeric>
+#include <string_view>
 #include <utility>
 
 namespace geneapp
