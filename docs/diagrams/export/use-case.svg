@@ -1,0 +1,51 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="850" viewBox="0 0 1400 850">
+  <rect width="1400" height="850" fill="#ffffff" />
+  <g>
+    <polyline points="155.0,423.0 350,190.0" fill="none" stroke="black" stroke-width="1.45" />
+    <polyline points="155.0,423.0 350,320.0" fill="none" stroke="black" stroke-width="1.45" />
+    <polyline points="155.0,423.0 350,450.0" fill="none" stroke="black" stroke-width="1.45" />
+    <polyline points="155.0,423.0 350,580.0" fill="none" stroke="black" stroke-width="1.45" />
+    <polyline points="155.0,423.0 350,710.0" fill="none" stroke="black" stroke-width="1.45" />
+    <polyline points="830,450.0 1000,487.5" fill="none" stroke="black" stroke-width="1.45" stroke-dasharray="6 5" />
+    <polyline points="983.0831616891102,489.912588146205 1000,487.5 985.668077560044,478.1943028646378" fill="none" stroke="black" />
+    <polyline points="830,580.0 1000,532.5" fill="none" stroke="black" stroke-width="1.45" stroke-dasharray="6 5" />
+    <polyline points="986.2048516370767,542.584338433677 1000,532.5 982.9755971948318,531.0270067456427" fill="none" stroke="black" />
+    <polyline points="1000,710.0 830,710.0" fill="none" stroke="black" stroke-width="1.45" stroke-dasharray="6 5" />
+    <polyline points="846.0,704.0 830,710.0 846.0,716.0" fill="none" stroke="black" />
+  </g>
+  <g>
+    <rect x="240" y="85" width="1120" height="735" fill="none" stroke="black" stroke-width="1.6" />
+    <circle cx="115" cy="388" r="17" fill="white" stroke="black" stroke-width="2" />
+    <path d="M115 405 V458 M75 423 H155 M115 458 L83 502 M115 458 L147 502" fill="none" stroke="black" stroke-width="2" />
+    <ellipse cx="590.0" cy="190.0" rx="240.0" ry="45.0" fill="white" stroke="black" stroke-width="1.4" />
+    <ellipse cx="590.0" cy="320.0" rx="240.0" ry="45.0" fill="white" stroke="black" stroke-width="1.4" />
+    <ellipse cx="590.0" cy="450.0" rx="240.0" ry="45.0" fill="white" stroke="black" stroke-width="1.4" />
+    <ellipse cx="590.0" cy="580.0" rx="240.0" ry="45.0" fill="white" stroke="black" stroke-width="1.4" />
+    <ellipse cx="590.0" cy="710.0" rx="240.0" ry="45.0" fill="white" stroke="black" stroke-width="1.4" />
+    <ellipse cx="1160.0" cy="510.0" rx="160.0" ry="45.0" fill="white" stroke="black" stroke-width="1.4" />
+    <ellipse cx="1160.0" cy="710.0" rx="160.0" ry="45.0" fill="white" stroke="black" stroke-width="1.4" />
+  </g>
+  <g>
+    <text x="700.0" y="47" font-family="DejaVu Sans" font-size="25" fill="#000000" text-anchor="middle" font-weight="bold">GeneApp · Диаграмма вариантов использования</text>
+    <text x="800.0" y="115" font-family="DejaVu Sans" font-size="20" fill="#000000" text-anchor="middle" font-weight="bold">GeneApp — учебный симулятор</text>
+    <text x="115" y="527" font-family="DejaVu Sans" font-size="17" fill="#000000" text-anchor="middle">Пользователь</text>
+    <text x="590.0" y="196.0" font-family="DejaVu Sans" font-size="17" fill="#000000" text-anchor="middle">Управлять проектом</text>
+    <text x="590.0" y="315.0" font-family="DejaVu Sans" font-size="17" fill="#000000" text-anchor="middle">Собрать генетическую</text>
+    <text x="590.0" y="337.0" font-family="DejaVu Sans" font-size="17" fill="#000000" text-anchor="middle">конструкцию</text>
+    <text x="590.0" y="445.0" font-family="DejaVu Sans" font-size="17" fill="#000000" text-anchor="middle">Подготовить конструкцию</text>
+    <text x="590.0" y="467.0" font-family="DejaVu Sans" font-size="17" fill="#000000" text-anchor="middle">к моделированию</text>
+    <text x="590.0" y="575.0" font-family="DejaVu Sans" font-size="17" fill="#000000" text-anchor="middle">Выполнить условное</text>
+    <text x="590.0" y="597.0" font-family="DejaVu Sans" font-size="17" fill="#000000" text-anchor="middle">моделирование</text>
+    <text x="590.0" y="705.0" font-family="DejaVu Sans" font-size="17" fill="#000000" text-anchor="middle">Просмотреть результаты анализа</text>
+    <text x="590.0" y="727.0" font-family="DejaVu Sans" font-size="17" fill="#000000" text-anchor="middle">точка расширения: результаты представлены</text>
+    <text x="1160.0" y="505.0" font-family="DejaVu Sans" font-size="17" fill="#000000" text-anchor="middle">Проверить корректность</text>
+    <text x="1160.0" y="527.0" font-family="DejaVu Sans" font-size="17" fill="#000000" text-anchor="middle">конструкции</text>
+    <text x="915" y="443" font-family="DejaVu Sans" font-size="14" fill="#000000" text-anchor="middle">«include»</text>
+    <text x="915" y="590" font-family="DejaVu Sans" font-size="14" fill="#000000" text-anchor="middle">«include»</text>
+    <text x="1160.0" y="705.0" font-family="DejaVu Sans" font-size="17" fill="#000000" text-anchor="middle">Экспортировать</text>
+    <text x="1160.0" y="727.0" font-family="DejaVu Sans" font-size="17" fill="#000000" text-anchor="middle">результаты анализа</text>
+    <text x="915" y="695" font-family="DejaVu Sans" font-size="14" fill="#000000" text-anchor="middle">«extend»</text>
+    <text x="915" y="746" font-family="DejaVu Sans" font-size="13" fill="#000000" text-anchor="middle">[Запрошен экспорт]</text>
+  </g>
+</svg>

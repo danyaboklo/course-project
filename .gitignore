@@ -30,3 +30,10 @@ out/
 CMakeFiles/
 CMakeCache.txt
 cmake_install.cmake
+# Java / дополнительные каталоги
+*.class
+bin/
+obj/
+# Локальные данные приложения
+geneapp-data.json
+geneapp-data.json.tmp

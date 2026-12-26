@@ -1,0 +1,134 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1580" height="990" viewBox="0 0 1580 990">
+  <rect width="1580" height="990" fill="#ffffff" />
+  <g>
+    <polyline points="355,182.28 455,184.38" fill="none" stroke="black" stroke-width="1.45" />
+    <polygon points="355,182.28 371.1224453926432,176.61724849907412 378.994709749686,182.7838889047434 370.8705009402715,188.6146033739171" fill="black" stroke="black" />
+    <polyline points="920,184.38 1025,173.04" fill="none" stroke="black" stroke-width="1.45" />
+    <polygon points="920,184.38 935.2632428333562,176.69667921989463 943.8612446587123,181.80298557685907 936.5517500449267,188.62730154925077" fill="black" stroke="black" />
+    <polyline points="455,354.9 370,395 370,430 285,437.4" fill="none" stroke="black" stroke-width="1.45" stroke-dasharray="6 5" />
+    <polyline points="300.41932399234315,430.0349169984886 285,437.4 301.46009320070436,441.98969844588134" fill="none" stroke="black" />
+    <polyline points="1146.25,267 1146,410 840,410 840.0,490" fill="none" stroke="black" stroke-width="1.45" />
+    <polygon points="1146.25,267 1152.2220188456429,283.0104650434422 1146.2080420221619,290.999963323474 1140.222037183906,282.9894860545231" fill="black" stroke="black" />
+    <polyline points="1374.2,267 1384.0,490" fill="none" stroke="black" stroke-width="1.45" stroke-dasharray="6 5" />
+    <polyline points="1377.303324403273,474.2788506796671 1384.0,490 1389.2917535555616,473.7520049142302" fill="none" stroke="black" />
+    <polyline points="500,607.6 420,665 355,668.0" fill="none" stroke="black" stroke-width="1.45" />
+    <polygon points="500,607.6 490.4978543733766,621.8024374137133 480.50008593082845,621.5911883446306 483.50226020106135,612.0524803791275" fill="black" stroke="black" />
+    <polyline points="900,557.2 1060,575.44" fill="none" stroke="black" stroke-width="1.45" stroke-dasharray="6 5" />
+    <polyline points="1043.423367249483,579.5891260109183 1060,575.44 1044.7825637013352,567.6663501174751" fill="none" stroke="black" />
+    <polyline points="540.0,800 540,745 580.0,745 580.0,630" fill="none" stroke="black" stroke-width="1.45" />
+    <polygon points="580.0,630 586.0,646.0 574.0,646.0" fill="white" stroke="black" />
+    <polyline points="885.0,800 885,765 700.0,765 700.0,630" fill="none" stroke="black" stroke-width="1.45" />
+    <polygon points="700.0,630 706.0,646.0 694.0,646.0" fill="white" stroke="black" />
+    <polyline points="1230.0,800 1230,720 820.0,720 820.0,630" fill="none" stroke="black" stroke-width="1.45" />
+    <polygon points="820.0,630 826.0,646.0 814.0,646.0" fill="white" stroke="black" />
+  </g>
+  <g>
+    <rect x="30" y="105" width="325" height="184" fill="white" stroke="black" stroke-width="1.5" />
+    <line x1="30" y1="137" x2="355" y2="137" stroke="black" />
+    <line x1="30" y1="169" x2="355" y2="169" stroke="black" />
+    <rect x="455" y="105" width="465" height="294" fill="white" stroke="black" stroke-width="1.5" />
+    <line x1="455" y1="137" x2="920" y2="137" stroke="black" />
+    <line x1="455" y1="213" x2="920" y2="213" stroke="black" />
+    <rect x="1025" y="105" width="485" height="162" fill="white" stroke="black" stroke-width="1.5" />
+    <line x1="1025" y1="137" x2="1510" y2="137" stroke="black" />
+    <line x1="1025" y1="169" x2="1510" y2="169" stroke="black" />
+    <rect x="30" y="360" width="255" height="172" fill="white" stroke="black" stroke-width="1.5" />
+    <line x1="30" y1="408" x2="285" y2="408" stroke="black" />
+    <line x1="30" y1="506" x2="285" y2="506" stroke="black" />
+    <rect x="30" y="640" width="325" height="140" fill="white" stroke="black" stroke-width="1.5" />
+    <line x1="30" y1="672" x2="355" y2="672" stroke="black" />
+    <line x1="30" y1="704" x2="355" y2="704" stroke="black" />
+    <rect x="500" y="490" width="400" height="140" fill="white" stroke="black" stroke-width="1.5" />
+    <line x1="500" y1="522" x2="900" y2="522" stroke="black" />
+    <line x1="500" y1="554" x2="900" y2="554" stroke="black" />
+    <rect x="1060" y="490" width="450" height="178" fill="white" stroke="black" stroke-width="1.5" />
+    <line x1="1060" y1="538" x2="1510" y2="538" stroke="black" />
+    <line x1="1060" y1="636" x2="1510" y2="636" stroke="black" />
+    <rect x="405" y="800" width="270" height="112" fill="white" stroke="black" stroke-width="1.5" />
+    <line x1="405" y1="832" x2="675" y2="832" stroke="black" />
+    <line x1="405" y1="858" x2="675" y2="858" stroke="black" />
+    <rect x="750" y="800" width="270" height="112" fill="white" stroke="black" stroke-width="1.5" />
+    <line x1="750" y1="832" x2="1020" y2="832" stroke="black" />
+    <line x1="750" y1="858" x2="1020" y2="858" stroke="black" />
+    <rect x="1095" y="800" width="270" height="112" fill="white" stroke="black" stroke-width="1.5" />
+    <line x1="1095" y1="832" x2="1365" y2="832" stroke="black" />
+    <line x1="1095" y1="858" x2="1365" y2="858" stroke="black" />
+    <rect x="30" y="825" width="330" height="82" fill="white" stroke="black" stroke-dasharray="5 4" />
+  </g>
+  <g>
+    <text x="790.0" y="47" font-family="DejaVu Sans" font-size="25" fill="#000000" text-anchor="middle" font-weight="bold">GeneApp · Предметная модель — конструкция</text>
+    <text x="192.5" y="126" font-family="DejaVu Sans" font-size="17" fill="#000000" text-anchor="middle" font-weight="bold">Project</text>
+    <text x="38" y="158" font-family="DejaVu Sans" font-size="14" fill="#000000" text-anchor="start">- name: String</text>
+    <text x="38" y="190" font-family="DejaVu Sans" font-size="14" fill="#000000" text-anchor="start">+ addConstruction(name: String):</text>
+    <text x="38" y="212" font-family="DejaVu Sans" font-size="14" fill="#000000" text-anchor="start">    GeneticConstruction</text>
+    <text x="38" y="234" font-family="DejaVu Sans" font-size="14" fill="#000000" text-anchor="start">+ removeConstruction(name: String): Boolean</text>
+    <text x="38" y="256" font-family="DejaVu Sans" font-size="14" fill="#000000" text-anchor="start">+ findConstruction(name: String):</text>
+    <text x="38" y="278" font-family="DejaVu Sans" font-size="14" fill="#000000" text-anchor="start">    GeneticConstruction</text>
+    <text x="687.5" y="126" font-family="DejaVu Sans" font-size="17" fill="#000000" text-anchor="middle" font-weight="bold">GeneticConstruction</text>
+    <text x="463" y="158" font-family="DejaVu Sans" font-size="14" fill="#000000" text-anchor="start">- name: String</text>
+    <text x="463" y="180" font-family="DejaVu Sans" font-size="14" fill="#000000" text-anchor="start">- version: Integer</text>
+    <text x="463" y="202" font-family="DejaVu Sans" font-size="14" fill="#000000" text-anchor="start">- state: ConstructionState</text>
+    <text x="463" y="234" font-family="DejaVu Sans" font-size="14" fill="#000000" text-anchor="start">+ addComponent(component: BaseDnaComponent): Void</text>
+    <text x="463" y="256" font-family="DejaVu Sans" font-size="14" fill="#000000" text-anchor="start">+ moveComponent(from: Integer, to: Integer): Void</text>
+    <text x="463" y="278" font-family="DejaVu Sans" font-size="14" fill="#000000" text-anchor="start">+ removeComponent(position: Integer): Void</text>
+    <text x="463" y="300" font-family="DejaVu Sans" font-size="14" fill="#000000" text-anchor="start">+ replaceSequence(position: Integer, text: String): Void</text>
+    <text x="463" y="322" font-family="DejaVu Sans" font-size="14" fill="#000000" text-anchor="start">+ validate(): ValidationReport</text>
+    <text x="463" y="344" font-family="DejaVu Sans" font-size="14" fill="#000000" text-anchor="start">+ simulate(mode: ISimulationMode,</text>
+    <text x="463" y="366" font-family="DejaVu Sans" font-size="14" fill="#000000" text-anchor="start">    params: SimulationParameters): AnalysisResult</text>
+    <text x="463" y="388" font-family="DejaVu Sans" font-size="14" fill="#000000" text-anchor="start">+ history(): AnalysisResult [0..*]</text>
+    <text x="1267.5" y="126" font-family="DejaVu Sans" font-size="17" fill="#000000" text-anchor="middle" font-weight="bold">ComponentRegistry</text>
+    <text x="1033" y="158" font-family="DejaVu Sans" font-size="14" fill="#000000" text-anchor="start">- components: BaseDnaComponent [0..*] {ordered}</text>
+    <text x="1033" y="190" font-family="DejaVu Sans" font-size="14" fill="#000000" text-anchor="start">+ add(component: BaseDnaComponent): Void</text>
+    <text x="1033" y="212" font-family="DejaVu Sans" font-size="14" fill="#000000" text-anchor="start">+ move(from: Integer, to: Integer): Void</text>
+    <text x="1033" y="234" font-family="DejaVu Sans" font-size="14" fill="#000000" text-anchor="start">+ removeAt(position: Integer): Void</text>
+    <text x="1033" y="256" font-family="DejaVu Sans" font-size="14" fill="#000000" text-anchor="start">+ snapshot(): ComponentSummary [0..*]</text>
+    <text x="394.9911829161433" y="170.6999074206195" font-family="DejaVu Sans" font-size="14" fill="#000000" text-anchor="middle">1</text>
+    <text x="435.00440854192834" y="171.9600925793805" font-family="DejaVu Sans" font-size="14" fill="#000000" text-anchor="middle">0..*</text>
+    <text x="959.7687410978538" y="170.2324879807159" font-family="DejaVu Sans" font-size="14" fill="#000000" text-anchor="middle">1</text>
+    <text x="1005.1156294510731" y="163.1875120192841" font-family="DejaVu Sans" font-size="14" fill="#000000" text-anchor="middle">1</text>
+    <text x="157.5" y="377" font-family="DejaVu Sans" font-size="13" fill="#000000" text-anchor="middle">«enumeration»</text>
+    <text x="157.5" y="397" font-family="DejaVu Sans" font-size="17" fill="#000000" text-anchor="middle" font-weight="bold">ConstructionState</text>
+    <text x="38" y="429" font-family="DejaVu Sans" font-size="14" fill="#000000" text-anchor="start">Editing</text>
+    <text x="38" y="451" font-family="DejaVu Sans" font-size="14" fill="#000000" text-anchor="start">Ready</text>
+    <text x="38" y="473" font-family="DejaVu Sans" font-size="14" fill="#000000" text-anchor="start">Simulating</text>
+    <text x="38" y="495" font-family="DejaVu Sans" font-size="14" fill="#000000" text-anchor="start">Completed</text>
+    <text x="365" y="415" font-family="DejaVu Sans" font-size="14" fill="#000000" text-anchor="middle">«use»</text>
+    <text x="192.5" y="661" font-family="DejaVu Sans" font-size="17" fill="#000000" text-anchor="middle" font-weight="bold">DnaSequence</text>
+    <text x="38" y="693" font-family="DejaVu Sans" font-size="14" fill="#000000" text-anchor="start">- text: String</text>
+    <text x="38" y="725" font-family="DejaVu Sans" font-size="14" fill="#000000" text-anchor="start">+ validate(): Boolean</text>
+    <text x="38" y="747" font-family="DejaVu Sans" font-size="14" fill="#000000" text-anchor="start">+ replace(text: String): Void</text>
+    <text x="38" y="769" font-family="DejaVu Sans" font-size="14" fill="#000000" text-anchor="start">+ length(): Integer</text>
+    <text x="700.0" y="511" font-family="DejaVu Sans" font-size="17" fill="#000000" text-anchor="middle" font-weight="bold" font-style="italic">BaseDnaComponent</text>
+    <text x="508" y="543" font-family="DejaVu Sans" font-size="14" fill="#000000" text-anchor="start">- name: String</text>
+    <text x="508" y="575" font-family="DejaVu Sans" font-size="14" fill="#000000" text-anchor="start" font-style="italic">+ describe(): String</text>
+    <text x="508" y="597" font-family="DejaVu Sans" font-size="14" fill="#000000" text-anchor="start">+ clone(): BaseDnaComponent</text>
+    <text x="508" y="619" font-family="DejaVu Sans" font-size="14" fill="#000000" text-anchor="start">+ summarize(): ComponentSummary</text>
+    <text x="1285.0" y="507" font-family="DejaVu Sans" font-size="13" fill="#000000" text-anchor="middle">«datatype»</text>
+    <text x="1285.0" y="527" font-family="DejaVu Sans" font-size="17" fill="#000000" text-anchor="middle" font-weight="bold">ComponentSummary</text>
+    <text x="1068" y="559" font-family="DejaVu Sans" font-size="14" fill="#000000" text-anchor="start">- kind: String</text>
+    <text x="1068" y="581" font-family="DejaVu Sans" font-size="14" fill="#000000" text-anchor="start">- name: String</text>
+    <text x="1068" y="603" font-family="DejaVu Sans" font-size="14" fill="#000000" text-anchor="start">- length: Integer</text>
+    <text x="1068" y="625" font-family="DejaVu Sans" font-size="14" fill="#000000" text-anchor="start">- position: Integer</text>
+    <text x="1068" y="657" font-family="DejaVu Sans" font-size="14" fill="#000000" text-anchor="start">+ describe(): String</text>
+    <text x="1000" y="397" font-family="DejaVu Sans" font-size="14" fill="#000000" text-anchor="middle"> {ordered, unique}</text>
+    <text x="1166.1800700369363" y="286.9999694362283" font-family="DejaVu Sans" font-size="14" fill="#000000" text-anchor="middle">1</text>
+    <text x="860.0" y="470.0" font-family="DejaVu Sans" font-size="14" fill="#000000" text-anchor="middle">0..*</text>
+    <text x="1385" y="403" font-family="DejaVu Sans" font-size="14" fill="#000000" text-anchor="middle">«create»</text>
+    <text x="467.50014321804747" y="607.2593236205255" font-family="DejaVu Sans" font-size="14" fill="#000000" text-anchor="middle">1</text>
+    <text x="374.97873219697374" y="655.077904667832" font-family="DejaVu Sans" font-size="14" fill="#000000" text-anchor="middle">1</text>
+    <text x="980" y="556" font-family="DejaVu Sans" font-size="14" fill="#000000" text-anchor="middle">«create»</text>
+    <text x="540.0" y="821" font-family="DejaVu Sans" font-size="17" fill="#000000" text-anchor="middle" font-weight="bold">Gene</text>
+    <text x="413" y="879" font-family="DejaVu Sans" font-size="14" fill="#000000" text-anchor="start">+ describe(): String</text>
+    <text x="413" y="901" font-family="DejaVu Sans" font-size="14" fill="#000000" text-anchor="start">+ clone(): BaseDnaComponent</text>
+    <text x="885.0" y="821" font-family="DejaVu Sans" font-size="17" fill="#000000" text-anchor="middle" font-weight="bold">Promoter</text>
+    <text x="758" y="879" font-family="DejaVu Sans" font-size="14" fill="#000000" text-anchor="start">+ describe(): String</text>
+    <text x="758" y="901" font-family="DejaVu Sans" font-size="14" fill="#000000" text-anchor="start">+ clone(): BaseDnaComponent</text>
+    <text x="1230.0" y="821" font-family="DejaVu Sans" font-size="17" fill="#000000" text-anchor="middle" font-weight="bold">Terminator</text>
+    <text x="1103" y="879" font-family="DejaVu Sans" font-size="14" fill="#000000" text-anchor="start">+ describe(): String</text>
+    <text x="1103" y="901" font-family="DejaVu Sans" font-size="14" fill="#000000" text-anchor="start">+ clone(): BaseDnaComponent</text>
+    <text x="39" y="848" font-family="DejaVu Sans" font-size="14" fill="#000000" text-anchor="start">{Последовательность не пуста;</text>
+    <text x="39" y="870" font-family="DejaVu Sans" font-size="14" fill="#000000" text-anchor="start">  только символы A, T, G, C.}</text>
+    <text x="39" y="892" font-family="DejaVu Sans" font-size="14" fill="#000000" text-anchor="start">{Позиции уникальны.}</text>
+  </g>
+</svg>
